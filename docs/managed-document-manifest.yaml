@@ -23,8 +23,8 @@ governance:
   custodian: repository
 time:
   created_at: '2026-08-03T00:00:00+09:00'
-  observed_at: '2026-11-26T20:32:29.588147+00:00'
-  updated_at: '2026-11-26T20:32:29.588147+00:00'
+  observed_at: '2026-12-06T18:55:03.889047+00:00'
+  updated_at: '2026-12-06T18:55:03.889047+00:00'
   effective_at: '2026-08-03T00:00:00+09:00'
 provenance:
   source_refs:
@@ -42,7 +42,7 @@ validation:
   status: pass
   validator_id: trace-gate.managed-documents
   validator_version: 1.1.0
-  validated_at: '2026-11-26T20:32:29.588147+00:00'
+  validated_at: '2026-12-06T18:55:03.889047+00:00'
   warnings: 0
   failures: 0
 lineage:
@@ -58,7 +58,7 @@ storage:
 freshness:
   mode: event_driven
   status: current
-  evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+  evaluated_at: '2026-12-06T18:55:03.889047+00:00'
   reason: Registered documents are verified against canonical repository content
 access:
   sensitivity: public
@@ -1398,6 +1398,138 @@ documents:
     mode: event_driven
     status: current
     evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    reason: content digest and size match the canonical file
+  access:
+    sensitivity: public
+    contains_secrets: false
+    access_policy_ref: POLICY.PUBLIC-REPOSITORY
+- identity:
+    artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.EN
+    artifact_type: markdown_document
+    revision_id: REV.SHA256.7125d1ae14d858e4
+    schema_version: 0.2.0
+  scope:
+    system: trace-gate-framework
+    domain: publication
+    stage: published
+    purpose: TRACE-DM 0.3.0 review proposal
+    classification: public
+    language: en
+  governance:
+    owner: D. JEONG
+    producer: maintainer
+    approvers:
+    - maintainer
+    validators:
+    - trace-gate.managed-documents
+    custodian: repository
+  time:
+    created_at: '2026-12-06T18:55:03.889047+00:00'
+    observed_at: '2026-12-06T18:55:03.889047+00:00'
+    updated_at: '2026-12-06T18:55:03.889047+00:00'
+    effective_at: '2026-12-06T18:55:03.889047+00:00'
+  provenance:
+    source_refs:
+    - docs/trace-dm-0.3.0/spec.en.md
+    - docs/trace-dm-0.3.0/baseline.json
+    repository: 401SPAG/trace-gate-framework
+    branch: null
+    commit: null
+    tool_version: trace-gate-framework/2.1.0
+  integrity:
+    algorithm: sha256
+    sha256: 7125d1ae14d858e4c7a0924cb054ac5b70f9b7bad61cf5763524f4cbf5b05bd7
+    size_bytes: 18550
+    signature_status: not_configured
+  validation:
+    status: pass
+    validator_id: trace-gate.managed-documents
+    validator_version: 1.1.0
+    validated_at: '2026-12-06T18:55:03.889047+00:00'
+    warnings: 0
+    failures: 0
+  lineage:
+    parent_artifact_ids:
+    - DOC.TRACE-GATE.CORE.KO
+    supersedes: []
+    relations:
+    - references
+    sequence: null
+  storage:
+    canonical_location: docs/trace-dm-0.3.0/spec.en.md
+    replicas: []
+    retention_class: governance_ledger
+    legal_hold: false
+  freshness:
+    mode: event_driven
+    status: current
+    evaluated_at: '2026-12-06T18:55:03.889047+00:00'
+    reason: content digest and size match the canonical file
+  access:
+    sensitivity: public
+    contains_secrets: false
+    access_policy_ref: POLICY.PUBLIC-REPOSITORY
+- identity:
+    artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.KO
+    artifact_type: markdown_document
+    revision_id: REV.SHA256.aafd2a9a2661d48d
+    schema_version: 0.2.0
+  scope:
+    system: trace-gate-framework
+    domain: publication
+    stage: published
+    purpose: TRACE-DM 0.3.0 review proposal
+    classification: public
+    language: ko
+  governance:
+    owner: D. JEONG
+    producer: maintainer
+    approvers:
+    - maintainer
+    validators:
+    - trace-gate.managed-documents
+    custodian: repository
+  time:
+    created_at: '2026-12-06T18:55:03.889047+00:00'
+    observed_at: '2026-12-06T18:55:03.889047+00:00'
+    updated_at: '2026-12-06T18:55:03.889047+00:00'
+    effective_at: '2026-12-06T18:55:03.889047+00:00'
+  provenance:
+    source_refs:
+    - docs/trace-dm-0.3.0/spec.ko.md
+    - docs/trace-dm-0.3.0/baseline.json
+    repository: 401SPAG/trace-gate-framework
+    branch: null
+    commit: null
+    tool_version: trace-gate-framework/2.1.0
+  integrity:
+    algorithm: sha256
+    sha256: aafd2a9a2661d48dcc350fcb1bdfed7482b26e7378e16cad11f96a6e48dfee6b
+    size_bytes: 20040
+    signature_status: not_configured
+  validation:
+    status: pass
+    validator_id: trace-gate.managed-documents
+    validator_version: 1.1.0
+    validated_at: '2026-12-06T18:55:03.889047+00:00'
+    warnings: 0
+    failures: 0
+  lineage:
+    parent_artifact_ids:
+    - DOC.TRACE-GATE.CORE.KO
+    supersedes: []
+    relations:
+    - references
+    sequence: null
+  storage:
+    canonical_location: docs/trace-dm-0.3.0/spec.ko.md
+    replicas: []
+    retention_class: governance_ledger
+    legal_hold: false
+  freshness:
+    mode: event_driven
+    status: current
+    evaluated_at: '2026-12-06T18:55:03.889047+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public

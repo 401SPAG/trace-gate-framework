@@ -1,0 +1,57 @@
+{
+  "contract": "trace-dm-receipt",
+  "contract_version": "0.3.0",
+  "receipt_id": "fixture-only",
+  "request_id": "example-001",
+  "request_version": "0.3.0",
+  "request_sha256": "d4f5650b69f01300f56b5e8219f245833358709ebf9c3ab7df97b98961282412",
+  "issuer": "example",
+  "origin_proof_ref": "test-only",
+  "validator": "example/1",
+  "checked_at": "2026-12-07T00:00:00Z",
+  "group_id": "reports",
+  "policy": {
+    "id": "policy-1",
+    "revision": "1",
+    "sha256": "a9abbb22710fbf816a5a12587ad6a2bb37941a6a207e36a4d6390beb8531116f"
+  },
+  "configuration": {
+    "id": "config-1",
+    "revision": "1",
+    "sha256": "44b25fd6993edeb3b8ded5d90a7ed24479b70103fe0653e3cf5facadbfb1d1df"
+  },
+  "sources": [],
+  "indexes": [],
+  "mandatory_checks": [
+    "TRACE.DM.G15.CAPABILITY",
+    "TRACE.DM.G04.INTEGRITY",
+    "TRACE.DM.G07.ACCESS"
+  ],
+  "checks": {
+    "TRACE.DM.G15.CAPABILITY": {
+      "status": "pass",
+      "evidence_ref": "test-only",
+      "reason": "Example"
+    },
+    "TRACE.DM.G04.INTEGRITY": {
+      "status": "pass",
+      "evidence_ref": "test-only",
+      "reason": "Example"
+    },
+    "TRACE.DM.G07.ACCESS": {
+      "status": "pass",
+      "evidence_ref": "test-only",
+      "reason": "Example"
+    }
+  },
+  "decision": "complete",
+  "code": "OK",
+  "rule_ref": "test-rule",
+  "evidence_ref": "test-only",
+  "rationale": "Structural fixture only.",
+  "omitted": [],
+  "result": {
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

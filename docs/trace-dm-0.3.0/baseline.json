@@ -1,0 +1,66 @@
+{
+  "revisions": {
+    "322e13f": {
+      "commit": "322e13fd2aeb95de0cc690549e67700651db682b",
+      "blob": "6f93e586d8d33a5f6e6e62018a0398c1bc587763",
+      "path": "docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md",
+      "sha256": "f7f933fa2834a74682855080f2426c1e6d795959f15a3fcd277b70ffab78f1a9",
+      "size_bytes": 41359,
+      "validator_sha256": "f206559769db3000b2fcd0aaf6c1b3689d53537822890bb7da0c3d9060a98d6b",
+      "fixture_sha256": "07ee6a1f876ec19a94409f14bd6b06c9567976a8cf0d86d56463eaa762d8030d"
+    },
+    "eb25e7f": {
+      "commit": "eb25e7f7970191b71bf3e4c5e774e68f099c7f18",
+      "blob": "49ca2a765e59eaa9154910dbe348f741162bad27",
+      "path": "docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md",
+      "sha256": "a0ad78879dc7a30728abc8181c9c3678882a19cf0fc1c405af916081675e85a6",
+      "size_bytes": 53524,
+      "validator_sha256": "f206559769db3000b2fcd0aaf6c1b3689d53537822890bb7da0c3d9060a98d6b",
+      "fixture_sha256": "07ee6a1f876ec19a94409f14bd6b06c9567976a8cf0d86d56463eaa762d8030d"
+    }
+  },
+  "draft4": [
+    {
+      "revision_id": "REV.0.3.0-draft.4",
+      "artifact_id": "DOC.TRACE-DM.REVISION-PROPOSAL.EN",
+      "sha256": "ab07f7d2d539f55d2b9d25870da2d458c9757c93536532a40fdcd689c4cdb84f",
+      "size_bytes": 15926
+    },
+    {
+      "revision_id": "REV.0.3.0-draft.4",
+      "artifact_id": "DOC.TRACE-DM.REVISION-PROPOSAL.KO",
+      "sha256": "7cfb64afaa952bc8c427bbf76a7d9865aed0647e60f19d0f225bae6a2eb1a0e6",
+      "size_bytes": 16595
+    }
+  ],
+  "recomputed": {
+    "test_cross_group_candidate_is_excluded": [
+      "blocked",
+      "sha256:34e28d1147ed6134fecd3b3f2e8be390e61d018e19a4faa48757f3cfa47c3aa7"
+    ],
+    "test_document_revision_change_removes_candidate": [
+      "blocked",
+      "sha256:458611d8075b0e3a5b43279cda8cfc3906811f6ec347f266e4897694adeed895"
+    ],
+    "test_exact_mode_does_not_require_embedding_components": [
+      "not_requested",
+      "sha256:cee40c630844d177bef5343ac945b1932257d77953bbf0f5971375bf76292e6e"
+    ],
+    "test_group_scoped_candidate_is_selected_with_provenance": [
+      "pass",
+      "sha256:8eb59ad1694858ccfc0b82362e3ce7f84f58f264f23f5df579a3090aeeb597ea"
+    ],
+    "test_hybrid_mode_can_return_reduced_for_exact_fallback": [
+      "reduced",
+      "sha256:306c5e76e1b81386d4cc664e5f6343a6d5952264e322a4393611047e6f981be2"
+    ],
+    "test_object_outside_explicit_group_is_excluded": [
+      "blocked",
+      "sha256:f03bd3862f25666d0feb19eabbb13a0b5283412e9d469c796cd436ce2264138e"
+    ],
+    "test_secret_document_is_never_returned_as_semantic_candidate": [
+      "blocked",
+      "sha256:d0018acc5f423704639d045c7161b1572929c4595f484e493e57dd80e436a86f"
+    ]
+  }
+}

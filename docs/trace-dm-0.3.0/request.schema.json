@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trace-dm:0.3.0:request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "query"
+  ],
+  "properties": {
+    "contract": {
+      "const": "trace-dm-query"
+    },
+    "contract_version": {
+      "const": "0.3.0"
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "group_id",
+        "configuration",
+        "actor",
+        "purpose",
+        "targets",
+        "expires_at",
+        "approval_ref",
+        "policy_ref",
+        "configuration_ref",
+        "selector_ref",
+        "required",
+        "optional",
+        "allow_reduced",
+        "retrieval_mode"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "group_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "configuration": {
+          "enum": [
+            "base",
+            "vector",
+            "relations",
+            "split",
+            "unified"
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "purpose": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"
+        },
+        "approval_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "policy_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "configuration_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "selector_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "base",
+              "vector",
+              "relations"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "contains": {
+            "const": "base"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vector",
+              "relations"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "allow_reduced": {
+          "type": "boolean"
+        },
+        "retrieval_mode": {
+          "enum": [
+            "exact",
+            "semantic",
+            "hybrid"
+          ]
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "types",
+            "direction",
+            "states",
+            "max_hops",
+            "max_visits",
+            "max_results",
+            "timeout_ms"
+          ],
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "direction": {
+              "enum": [
+                "outgoing",
+                "incoming"
+              ]
+            },
+            "states": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "confirmed",
+                  "suggested"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "max_hops": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_visits": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_results": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "allOf": [
+              {
+                "properties": {
+                  "required": {
+                    "contains": {
+                      "const": "relations"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "optional": {
+                    "contains": {
+                      "const": "relations"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "required": {
+                    "contains": {
+                      "const": "relations"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "optional": {
+                    "contains": {
+                      "const": "relations"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "enum": [
+                  "relations",
+                  "split",
+                  "unified"
+                ]
+              }
+            },
+            "required": [
+              "relations"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "relations"
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "allOf": [
+              {
+                "properties": {
+                  "required": {
+                    "contains": {
+                      "const": "vector"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "optional": {
+                    "contains": {
+                      "const": "vector"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "required": {
+                    "contains": {
+                      "const": "vector"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "optional": {
+                    "contains": {
+                      "const": "vector"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "enum": [
+                  "vector",
+                  "split",
+                  "unified"
+                ]
+              },
+              "retrieval_mode": {
+                "enum": [
+                  "semantic",
+                  "hybrid"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "retrieval_mode": {
+                "const": "exact"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "allow_reduced": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optional": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

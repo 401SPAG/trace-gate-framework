@@ -17,8 +17,10 @@ from trace_gate.validation import (
 
 def test_all_repository_markdown_is_registered_and_current() -> None:
     paths = validate_managed_documents()
-    assert len(paths) == 20
+    assert len(paths) == 22
     assert {path.as_posix() for path in paths} == {
+        "docs/trace-dm-0.3.0/spec.en.md",
+        "docs/trace-dm-0.3.0/spec.ko.md",
         "CHANGELOG.md",
         "CONTRIBUTING.md",
         "LICENSING.md",

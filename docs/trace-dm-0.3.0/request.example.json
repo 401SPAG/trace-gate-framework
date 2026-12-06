@@ -1,0 +1,25 @@
+{
+  "contract": "trace-dm-query",
+  "contract_version": "0.3.0",
+  "query": {
+    "request_id": "example-001",
+    "group_id": "reports",
+    "configuration": "base",
+    "actor": "reviewer",
+    "purpose": "lookup",
+    "targets": [
+      "report-1"
+    ],
+    "expires_at": "2030-01-01T00:00:00Z",
+    "approval_ref": "approval-1",
+    "policy_ref": "policy-1",
+    "configuration_ref": "config-1",
+    "selector_ref": "selector-1",
+    "required": [
+      "base"
+    ],
+    "optional": [],
+    "allow_reduced": false,
+    "retrieval_mode": "exact"
+  }
+}

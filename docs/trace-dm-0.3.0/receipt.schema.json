@@ -1,0 +1,904 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trace-dm:0.3.0:receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "receipt_id",
+    "request_id",
+    "request_version",
+    "request_sha256",
+    "issuer",
+    "origin_proof_ref",
+    "validator",
+    "checked_at",
+    "group_id",
+    "policy",
+    "configuration",
+    "sources",
+    "indexes",
+    "mandatory_checks",
+    "checks",
+    "decision",
+    "code",
+    "rule_ref",
+    "evidence_ref",
+    "rationale",
+    "omitted",
+    "result"
+  ],
+  "properties": {
+    "contract": {
+      "const": "trace-dm-receipt"
+    },
+    "contract_version": {
+      "const": "0.3.0"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "issuer": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "origin_proof_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "validator": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"
+    },
+    "group_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/binding"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "configuration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/binding"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "indexes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "mandatory_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gate"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/gate"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "decision": {
+      "enum": [
+        "complete",
+        "reduced",
+        "hold",
+        "reject"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rule_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "function",
+          "scope"
+        ],
+        "properties": {
+          "function": {
+            "enum": [
+              "vector",
+              "relations"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/result"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence_ref",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unavailable",
+            "not_run"
+          ]
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_ref": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "count"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "gate": {
+      "enum": [
+        "TRACE.DM.G00.INTAKE",
+        "TRACE.DM.G01.IDENTITY",
+        "TRACE.DM.G02.SCHEMA",
+        "TRACE.DM.G03.AUTHORITY",
+        "TRACE.DM.G04.INTEGRITY",
+        "TRACE.DM.G05.LINEAGE",
+        "TRACE.DM.G06.FRESHNESS",
+        "TRACE.DM.G07.ACCESS",
+        "TRACE.DM.G08.CONTEXT",
+        "TRACE.DM.G09.PUBLICATION",
+        "TRACE.DM.G10.RETENTION",
+        "TRACE.DM.G11.RESTORE",
+        "TRACE.DM.G12.CLOSURE",
+        "TRACE.DM.G13.EMBEDDING",
+        "TRACE.DM.G14.SEMANTIC_RETRIEVAL",
+        "TRACE.DM.G15.CAPABILITY",
+        "TRACE.DM.G16.RELATIONS",
+        "TRACE.DM.G17.CONSISTENCY"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "OK"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "reduced"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "OPTIONAL_UNAVAILABLE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "hold"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "SERVICE_UNAVAILABLE",
+              "INDEX_LAG",
+              "LIMIT_REACHED",
+              "VALIDATOR_ERROR"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "reject"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "UNSUPPORTED_VERSION",
+              "INVALID_REQUEST",
+              "EXPIRED",
+              "ACCESS_DENIED",
+              "INTEGRITY_FAILURE",
+              "REVISION_MISMATCH",
+              "POLICY_MISMATCH",
+              "UNTRUSTED_ISSUER",
+              "MISSING_EVIDENCE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "complete",
+              "reduced"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "request_version": {
+            "const": "0.3.0"
+          },
+          "group_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "policy": {
+            "$ref": "#/$defs/binding"
+          },
+          "configuration": {
+            "$ref": "#/$defs/binding"
+          },
+          "result": {
+            "$ref": "#/$defs/result"
+          },
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G15.CAPABILITY"
+            }
+          },
+          "checks": {
+            "required": [
+              "TRACE.DM.G15.CAPABILITY"
+            ],
+            "additionalProperties": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "result": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "reduced"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "omitted": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "omitted": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G00.INTAKE"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G00.INTAKE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G01.IDENTITY"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G01.IDENTITY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G02.SCHEMA"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G02.SCHEMA"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G03.AUTHORITY"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G03.AUTHORITY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G04.INTEGRITY"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G04.INTEGRITY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G05.LINEAGE"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G05.LINEAGE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G06.FRESHNESS"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G06.FRESHNESS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G07.ACCESS"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G07.ACCESS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G08.CONTEXT"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G08.CONTEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G09.PUBLICATION"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G09.PUBLICATION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G10.RETENTION"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G10.RETENTION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G11.RESTORE"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G11.RESTORE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G12.CLOSURE"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G12.CLOSURE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G13.EMBEDDING"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G13.EMBEDDING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G14.SEMANTIC_RETRIEVAL"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G14.SEMANTIC_RETRIEVAL"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G15.CAPABILITY"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G15.CAPABILITY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G16.RELATIONS"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G16.RELATIONS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G17.CONSISTENCY"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "required": [
+              "TRACE.DM.G17.CONSISTENCY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "complete",
+              "reduced"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G04.INTEGRITY"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "complete",
+              "reduced"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mandatory_checks": {
+            "contains": {
+              "const": "TRACE.DM.G07.ACCESS"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
