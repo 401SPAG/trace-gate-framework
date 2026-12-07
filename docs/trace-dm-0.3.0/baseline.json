@@ -198,6 +198,42 @@
       "market_receipt_generators_checked_with_hashed_subjects": 3,
       "dashboard_verifications_reexecuted": 2,
       "scope": "Counts are cumulative for the same 170 records. Some receipt expressions used archived time, identifiers or subject metadata. The two dashboard checks ran against the matching historical HTML and model in isolation."
+    },
+    {
+      "evidence_revision": "REV.20261208.8",
+      "records": 170,
+      "prior_authoring_matches": 162,
+      "additional_authoring_matches": 2,
+      "cumulative_authoring_matches": 164,
+      "git_commit_patch_only": 6,
+      "archive_comparison_only": 0,
+      "additional_verified_input_digests": 13,
+      "unavailable_distinct_reference_digests": 13,
+      "reference_checks": {
+        "complete": 129,
+        "partial": 12,
+        "no_digest": 29
+      },
+      "private_manifest_sha256": "1f622f66e17d10b12631fcac76ec87e20077dc9e2f4acadb8c5ea4cdf777ab85",
+      "parent_private_manifest_sha256": "9e93d101b07690c93810eee7778f9212a5dc435e55dc31899f3b4cf9f98443f9",
+      "calendar_replay": {
+        "create_responses_matched_to_reads": 11,
+        "verified_deletions": 1,
+        "active_events_by_revision": [
+          10,
+          9,
+          10
+        ],
+        "byte_equal_revisions": 3,
+        "live_calls": 0
+      },
+      "pdf_registration_replay": {
+        "source_files": 3,
+        "byte_equal_registered_files": 3,
+        "receipt_byte_equal": true,
+        "archived_timestamp_parameters": 4
+      },
+      "scope": "Historical registration, readback and change records reproduced one final calendar receipt. Three revisions count as one of the 170 records. The PDF registration replay used the original files and four archived timestamps. Six other records still match their Git patches only for authoring. Their terminal records or historical confirmation provide separate evidence. Original failures remain in the baseline."
     }
   ]
 }

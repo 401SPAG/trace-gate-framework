@@ -23,8 +23,8 @@ governance:
   custodian: repository
 time:
   created_at: '2026-08-03T00:00:00+09:00'
-  observed_at: '2026-12-07T15:18:26.488512+00:00'
-  updated_at: '2026-12-07T15:18:26.488512+00:00'
+  observed_at: '2026-12-07T21:11:23.400670+00:00'
+  updated_at: '2026-12-07T21:11:23.400670+00:00'
   effective_at: '2026-08-03T00:00:00+09:00'
 provenance:
   source_refs:
@@ -42,7 +42,7 @@ validation:
   status: pass
   validator_id: trace-gate.managed-documents
   validator_version: 1.1.0
-  validated_at: '2026-12-07T15:18:26.488512+00:00'
+  validated_at: '2026-12-07T21:11:23.400670+00:00'
   warnings: 0
   failures: 0
 lineage:
@@ -58,7 +58,7 @@ storage:
 freshness:
   mode: event_driven
   status: current
-  evaluated_at: '2026-12-07T15:18:26.488512+00:00'
+  evaluated_at: '2026-12-07T21:11:23.400670+00:00'
   reason: Registered documents are verified against canonical repository content
 access:
   sensitivity: public
@@ -1406,7 +1406,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.EN
     artifact_type: markdown_document
-    revision_id: REV.SHA256.6602c273b498b52b
+    revision_id: REV.SHA256.2ac82f34d30b7cc9
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1425,8 +1425,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-12-06T18:55:03.889047+00:00'
-    observed_at: '2026-12-07T15:18:26.488512+00:00'
-    updated_at: '2026-12-07T15:18:26.488512+00:00'
+    observed_at: '2026-12-07T21:11:23.400670+00:00'
+    updated_at: '2026-12-07T21:11:23.400670+00:00'
     effective_at: '2026-12-06T18:55:03.889047+00:00'
   provenance:
     source_refs:
@@ -1438,14 +1438,14 @@ documents:
     tool_version: trace-gate-framework/2.1.0
   integrity:
     algorithm: sha256
-    sha256: 6602c273b498b52b25a6265b1ee916c646cb02d2fd0c99a05ad70ce43b1b7048
-    size_bytes: 19710
+    sha256: 2ac82f34d30b7cc98e9cb28aa0027965cf391dc221973176f470eaf8d60ace41
+    size_bytes: 20247
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-12-07T15:18:26.488512+00:00'
+    validated_at: '2026-12-07T21:11:23.400670+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1463,7 +1463,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-12-07T15:18:26.488512+00:00'
+    evaluated_at: '2026-12-07T21:11:23.400670+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1472,7 +1472,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.f2a4aec00b41c0cd
+    revision_id: REV.SHA256.05f61f46a796248c
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1491,8 +1491,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-12-06T18:55:03.889047+00:00'
-    observed_at: '2026-12-07T15:18:26.488512+00:00'
-    updated_at: '2026-12-07T15:18:26.488512+00:00'
+    observed_at: '2026-12-07T21:11:23.400670+00:00'
+    updated_at: '2026-12-07T21:11:23.400670+00:00'
     effective_at: '2026-12-06T18:55:03.889047+00:00'
   provenance:
     source_refs:
@@ -1504,14 +1504,14 @@ documents:
     tool_version: trace-gate-framework/2.1.0
   integrity:
     algorithm: sha256
-    sha256: f2a4aec00b41c0cd2b86b417dc1138be4818e7751b62cd74770945a154ecabb3
-    size_bytes: 21420
+    sha256: 05f61f46a796248cdca1218bb546240edde63bff9bc92058dc8bcef843be647b
+    size_bytes: 22062
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-12-07T15:18:26.488512+00:00'
+    validated_at: '2026-12-07T21:11:23.400670+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1529,7 +1529,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-12-07T15:18:26.488512+00:00'
+    evaluated_at: '2026-12-07T21:11:23.400670+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public

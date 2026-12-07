@@ -236,6 +236,8 @@ For the separate 170 records, each archive file matched its Git blob. Historical
 
 The next JNB trial reproduced 14 more receipt files, for a total of 162 of 170. Of the eight remaining files, seven matched a replayed Git commit patch. One matched only the archived Git blob. Three market report generators reproduced receipt bytes from verified input files. Two dashboard checks also ran against historical HTML and model data. Five additional input digests matched. There are 26 missing input digests across 23 records. See the follow-up entry in the [baseline](baseline.json).
 
+A later trial reproduced two more receipts. Historical calendar responses and changes reproduced three revisions of one receipt. A separate trial used the original three PDFs and four archived timestamps. All three registered PDFs and the receipt matched their archived bytes. The total is 164 of 170 receipts. Six receipts still have only a Git patch match for their authoring process. Of the 26 input digests open at the start of this trial, 13 now match and 13 remain open. See the [baseline](baseline.json) for the evidence counts.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md
