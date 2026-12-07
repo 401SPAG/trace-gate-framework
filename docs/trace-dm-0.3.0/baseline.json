@@ -62,5 +62,119 @@
       "blocked",
       "sha256:d0018acc5f423704639d045c7161b1572929c4595f484e493e57dd80e436a86f"
     ]
+  },
+  "jnb_replay": {
+    "evidence_revision": "REV.20261207.6",
+    "private_manifest_sha256": "4359dba5f10cd5b3f30cbdbc5fe5fa00b7d2ef6995b2e60dc7e83eeb2a6460bc",
+    "rounds": [
+      {
+        "round": 9,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "7b0ba0495471e620cc5aa2212fb8327ce512e4ad7fd47139b8f5c079a3ec4389",
+        "size_bytes": 4775,
+        "matched_digest_entries": 141
+      },
+      {
+        "round": 10,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "627f4f7091388b1cf5be25166f1020e7b84a590d18c53d72c227aca45237594f",
+        "size_bytes": 4897,
+        "matched_digest_entries": 157
+      },
+      {
+        "round": 11,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "9a5f41297647acd2d134930b233dcdaaf42703e3c47d36d53c6792c3342a1997",
+        "size_bytes": 4634,
+        "matched_digest_entries": 172
+      },
+      {
+        "round": 12,
+        "mode": "full_historical_generator",
+        "decision": "warn",
+        "sha256": "ebd3ed59db33454cd7be1c5affd39f19df200e19b86712bf3840050dd0beedae",
+        "size_bytes": 5132,
+        "matched_digest_entries": 179
+      },
+      {
+        "round": 13,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "86086bc1e8ec48832d4da4148f309410db8736d8caea33e641b26cb33a2ec8ae",
+        "size_bytes": 5169,
+        "matched_digest_entries": 186
+      },
+      {
+        "round": 14,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "3281f42fabbe074b39b7285c06ab6a0457202992b481531afc59385c084a5b98",
+        "size_bytes": 4496,
+        "matched_digest_entries": 192
+      },
+      {
+        "round": 15,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "119656673b6d770a684de445699ce2513c72cd9d6e5cf1da3c567b3c14203f1f",
+        "size_bytes": 4312,
+        "matched_digest_entries": 198
+      },
+      {
+        "round": 16,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "75460d65aaa5f352d0554bdccbe3e25760dfde9a001d695c12d12f929086a1d8",
+        "size_bytes": 3746,
+        "matched_digest_entries": 203
+      },
+      {
+        "round": 17,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "dd1cfb5a8e9f824b1e8faaf43db2fd735b94e9f6db0e0b45f1faf20c3a06bd22",
+        "size_bytes": 4470,
+        "matched_digest_entries": 208
+      },
+      {
+        "round": 18,
+        "mode": "historical_receipt_expression",
+        "decision": "warn",
+        "sha256": "13b50c67d1764de8e863a3f5665f076608b13ddb31149077f5c21839afedd298",
+        "size_bytes": 3967,
+        "matched_digest_entries": 214
+      }
+    ],
+    "separate_records": {
+      "records": 170,
+      "archive_blob_equal": 170,
+      "authoring": {
+        "new_receipt_expression": 25,
+        "authoring_patch": 102,
+        "prior_receipt_expression": 21,
+        "no_authoring_replay": 22
+      },
+      "authoring_byte_equal": 148,
+      "git_commit_patches_equal": 106,
+      "git_commit_patch_only": 7,
+      "reference_checks": {
+        "complete": 114,
+        "no_digest": 29,
+        "partial": 27
+      },
+      "unavailable_distinct_reference_digests": 31,
+      "worker_terminal_states_checked": 5,
+      "verified_worker_terminal_failures": 2
+    },
+    "scope": [
+      "Archive comparison uses the preserved receipt and a separate Git blob.",
+      "Authoring replay uses the historical receipt expression or the edits that wrote its bytes. Some expressions reuse archived timestamps or subject metadata.",
+      "Git commit patch replay is a separate, overlapping check. It applies the historical delta to the parent file and compares the result with the archived receipt.",
+      "A byte match alone does not establish that the historical decision checks ran again. Worker terminal status alone does not establish a content-gate result.",
+      "The original warning, failure and approval states remain historical evidence. This replay grants no migration or release approval."
+    ]
   }
 }

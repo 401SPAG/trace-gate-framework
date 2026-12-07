@@ -126,3 +126,21 @@ def test_legacy_replay(monkeypatch):
         test()
     assert len(observed) == 7
     assert observed == baseline["recomputed"]
+
+
+def test_jnb_replay_preserves_warnings_and_separates_overlapping_evidence():
+    replay = load("baseline")["jnb_replay"]
+    rounds = replay["rounds"]
+    assert [item["round"] for item in rounds] == list(range(9, 19))
+    assert all(item["decision"] == "warn" for item in rounds)
+    assert [item["round"] for item in rounds if item["mode"] == "full_historical_generator"] == [12]
+    assert rounds[3]["sha256"] == "ebd3ed59db33454cd7be1c5affd39f19df200e19b86712bf3840050dd0beedae"
+
+    records = replay["separate_records"]
+    methods = records["authoring"]
+    assert records["archive_blob_equal"] == records["records"] == sum(methods.values()) == 170
+    assert records["authoring_byte_equal"] == records["records"] - methods["no_authoring_replay"]
+    assert sum(records["reference_checks"].values()) == records["records"]
+    assert 0 <= records["git_commit_patch_only"] <= min(
+        methods["no_authoring_replay"], records["git_commit_patches_equal"]
+    )

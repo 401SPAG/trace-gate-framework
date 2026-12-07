@@ -230,6 +230,10 @@ In the trial for draft 1, the example in the test had no `purpose` field. Thus, 
 
 The [baseline](baseline.json) identifies both revisions, draft 4 and seven recomputed decision digests. Two other fixtures raise expected exceptions. These digests come from replay, not historical receipts. Section 7 remains open. See the [manifest][manifest] and [license][license].
 
+In JNB rounds 9 to 18, all ten receipt files matched the archived bytes. Each retained the decision `warn`. Round 12 used the full historical generator. The other nine used the historical receipt expressions.
+
+For the separate 170 records, each archive file matched its Git blob. Historical receipt expressions reproduced 46 files. The edits that originally wrote the records reproduced 102 more. Of the remaining 22 files, seven also matched after replay of a Git commit patch. For the other 15, only the archived bytes were confirmed. The baseline records reference checks separately. An output match does not verify the complete historical decision process.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md

@@ -230,6 +230,10 @@ query:
 
 [기준선](baseline.json)에 두 개정본, 초안 4, 재실행한 판정 해시 7개를 기록했다. 다른 시험 2건에서는 예상한 예외가 발생한다. 이 해시는 과거 판정 기록에서 추출한 값이 아니라 재실행한 값이다. 7절의 인수 시험은 미완료다. [관리대장][manifest]과 [이용 조건][license]을 참조한다.
 
+JNB 9~18차의 판정 기록 열 개가 모두 보존 원본과 바이트 단위로 일치했다. 당시 판정은 모두 `warn`이었다. 12차는 당시 생성기 전체를 실행했고, 나머지 아홉 차례는 당시 판정 기록 생성식을 실행했다.
+
+별도 판정 기록 170건은 모두 보존 원본과 Git 객체가 일치했다. 당시 생성식으로 46건, 기록을 작성한 패치로 102건을 복원했다. 나머지 22건 중 7건은 Git 커밋 패치를 적용한 결과도 일치했다. 15건은 보존된 출력의 일치까지만 확인했다. 참조 자료 대조 결과는 기준선에 별도로 기록했다. 출력 일치만으로 당시 판정 절차 전체를 검증할 수는 없다.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md
