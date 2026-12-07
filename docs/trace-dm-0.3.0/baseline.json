@@ -176,5 +176,28 @@
       "A byte match alone does not establish that the historical decision checks ran again. Worker terminal status alone does not establish a content-gate result.",
       "The original warning, failure and approval states remain historical evidence. This replay grants no migration or release approval."
     ]
-  }
+  },
+  "jnb_replay_followups": [
+    {
+      "evidence_revision": "REV.20261208.7",
+      "private_manifest_sha256": "9e93d101b07690c93810eee7778f9212a5dc435e55dc31899f3b4cf9f98443f9",
+      "parent_private_manifest_sha256": "4359dba5f10cd5b3f30cbdbc5fe5fa00b7d2ef6995b2e60dc7e83eeb2a6460bc",
+      "records": 170,
+      "prior_authoring_matches": 148,
+      "additional_authoring_matches": 14,
+      "cumulative_authoring_matches": 162,
+      "git_commit_patch_only": 7,
+      "archive_comparison_only": 1,
+      "additional_verified_input_digests": 5,
+      "unavailable_distinct_reference_digests": 26,
+      "reference_checks": {
+        "complete": 118,
+        "partial": 23,
+        "no_digest": 29
+      },
+      "market_receipt_generators_checked_with_hashed_subjects": 3,
+      "dashboard_verifications_reexecuted": 2,
+      "scope": "Counts are cumulative for the same 170 records. Some receipt expressions used archived time, identifiers or subject metadata. The two dashboard checks ran against the matching historical HTML and model in isolation."
+    }
+  ]
 }

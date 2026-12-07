@@ -144,3 +144,22 @@ def test_jnb_replay_preserves_warnings_and_separates_overlapping_evidence():
     assert 0 <= records["git_commit_patch_only"] <= min(
         methods["no_authoring_replay"], records["git_commit_patches_equal"]
     )
+
+
+def test_jnb_replay_followups_continue_the_preserved_baseline():
+    baseline = load("baseline")
+    initial = baseline["jnb_replay"]
+    records = initial["separate_records"]
+    parent = initial["private_manifest_sha256"]
+    matches = records["authoring_byte_equal"]
+    missing = records["unavailable_distinct_reference_digests"]
+    for update in baseline["jnb_replay_followups"]:
+        assert update["parent_private_manifest_sha256"] == parent
+        assert update["prior_authoring_matches"] == matches
+        matches += update["additional_authoring_matches"]
+        assert matches == update["cumulative_authoring_matches"]
+        assert matches + update["git_commit_patch_only"] + update["archive_comparison_only"] == update["records"]
+        assert update["records"] == records["records"] == sum(update["reference_checks"].values())
+        missing -= update["additional_verified_input_digests"]
+        assert missing == update["unavailable_distinct_reference_digests"]
+        parent = update["private_manifest_sha256"]

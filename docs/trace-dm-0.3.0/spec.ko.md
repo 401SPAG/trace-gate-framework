@@ -234,6 +234,8 @@ JNB 9~18차의 판정 기록 열 개가 모두 보존 원본과 바이트 단위
 
 별도 판정 기록 170건은 모두 보존 원본과 Git 객체가 일치했다. 당시 생성식으로 46건, 기록을 작성한 패치로 102건을 복원했다. 나머지 22건 중 7건은 Git 커밋 패치를 적용한 결과도 일치했다. 15건은 보존된 출력의 일치까지만 확인했다. 참조 자료 대조 결과는 기준선에 별도로 기록했다. 출력 일치만으로 당시 판정 절차 전체를 검증할 수는 없다.
 
+후속 시험에서는 14건을 더 복원하여 별도 판정 기록 170건 중 162건이 원본과 바이트 단위로 일치했다. 남은 8건 중 7건은 Git 커밋 패치를 적용한 결과까지 일치했고, 1건은 보존 원본과 Git 객체의 일치까지만 확인했다. 시장 보고서 3건은 해시를 확인한 입력에서 판정 기록을 다시 생성했다. 대시보드 2건은 당시 HTML과 모델 데이터로 검사도 다시 실행했다. 입력 자료 5개를 추가로 대조한 결과, 23건에 걸쳐 입력 해시 26개가 미확인 상태다. 세부 집계는 [기준선](baseline.json)의 후속 항목을 참조한다.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md
