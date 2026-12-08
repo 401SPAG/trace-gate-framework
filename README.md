@@ -2,9 +2,9 @@
 
 **English** | [한국어](README.ko.md)
 
-TRACE-GATE records the change an agent was asked to make, who approved which part of it, which document revision the agent used, and what actually changed. If a write times out, the next session can use that record to investigate the outcome before anyone authorizes another attempt.
+TRACE Gate records the requested change, who approved it, the scope of approval, the document revision and the observed result. If a write times out, check the target before you request approval to try again.
 
-The specifications propose an architecture for governing software delivery. The Python reference implementation and its machine-readable contracts let you test selected parts with synthetic inputs. Production safety, distributed authorization, and operational effectiveness require evidence from the deployment. [Reference implementation](docs/REFERENCE-IMPLEMENTATION.en.md#8-evidence-and-deployment-limits)
+This repository proposes a framework for controlling software changes. The Python reference implementation tests selected contracts with synthetic inputs. Each deployment needs its own evidence of safety, access control across systems and actual results. [Reference implementation](docs/REFERENCE-IMPLEMENTATION.en.md#8-evidence-and-deployment-limits)
 
 **Official repository:** [401SPAG/trace-gate-framework](https://github.com/401SPAG/trace-gate-framework) · [401SPAG](https://401spag.com) · [Contact](mailto:mail@401spag.com)
 
@@ -24,10 +24,10 @@ The optional [TRACE-DM provenance profile](docs/subframeworks/TRACE-DOCUMENT-MAN
 
 ## Framework and subframework
 
-| Area | Responsibility |
+| Component | Responsibility |
 |---|---|
-| **TRACE Core** | Requests, boundaries, approvals, evidence, and decisions about further authority |
-| **TRACE-DM — Document Management** | Canonical documents, revisions, lineage, integrity, freshness, and purpose-limited context |
+| **TRACE Core** | Defines the scope of the request. Uses evidence to decide whether to grant more authority. |
+| **TRACE-DM** | Identifies the canonical document and its revision. Checks its origin, integrity and freshness before supplying context for the approved purpose. |
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,16 @@ Begin with `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, and 
 
 Both documentation maps link to the full Core, DM, and migration specifications in Korean. For past changes, see the [changelog](CHANGELOG.md). For the revision and hash of a particular document, see the [TRACE-DM document manifest](docs/managed-document-manifest.yaml).
 
-Repository version markers are independent: Python package **3.0.0.dev0**, Core **1.1.0**, DM **0.2.0**, optional DM-MIGRATION **0.1.0**. These are not an announcement of a package-registry release. Package 2.0.x records licensing changes without changing the 1.2.0 execution logic. The earlier 1.2.0 hardening introduced breaking adapter requirements; preserve historical receipts/checkpoints and consult the implementation guide before migration.
+| Component | Version in this checkout |
+|---|---|
+| Python package (development) | `3.0.0.dev0` |
+| TRACE Core | `1.1.0` |
+| TRACE-DM | `0.2.0` |
+| TRACE-DM migration (optional) | `0.1.0` |
+
+The [proposed TRACE-DM 0.3.0 specification](docs/trace-dm-0.3.0/spec.en.md) is open for review. The [changelog](CHANGELOG.md) lists the three Core templates that changed. Use the original validator for existing records.
+
+Package 2.0.x changed the licensing terms and kept the execution logic from 1.2.0. Version 1.2.0 changed the adapter requirements. Before migration, keep the original receipts and checkpoints. Read the [implementation guide](docs/REFERENCE-IMPLEMENTATION.en.md).
 
 ## License and contributions
 

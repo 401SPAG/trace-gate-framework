@@ -2,7 +2,15 @@
 
 ## Proposed — 3.0.0.dev0
 
-The three Core execution templates use `framework_id: TRACE-GATE` and schema version `0.2.0`. Create new records using the current templates. Preserve older records with the validator for their revision. The public verification suite uses synthetic inputs.
+The following Core execution templates require `framework_id: TRACE-GATE` and `schema_version: "0.2.0"`:
+
+- `agent-run.yaml`
+- `tool-definition.yaml`
+- `subagent-task.yaml`
+
+Use these templates for new records. Keep existing records in their original format. Use the validator for the revision that produced each record.
+
+TRACE-DM retains its proposed 0.3.0 request and receipt schemas. The public tests use synthetic inputs.
 
 ## Unreleased — Python 3.15 archive compatibility
 

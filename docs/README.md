@@ -45,4 +45,4 @@ Use the [managed-document manifest](managed-document-manifest.yaml) to find a do
 
 The [October 17 hardening record](status/TRACE-GATE-HARDENING-PUBLIC-20261017.json) reports 422 passing tests for reference package 1.2.0. The [conformance table](REFERENCE-IMPLEMENTATION.ko.md#9-교정-적합성-연결표--2026-10-17) identifies the controls each deployment still has to supply. Consult the [changelog](../CHANGELOG.md) for compatibility changes and preserve earlier receipts and agreements when revising documents.
 
-The [licensing transition](LICENSING-TRANSITION.ko.md) and [1.1 clarification review](LICENSING-REVIEW-1.1.ko.md) are historical Korean records; the current inventory covers public paths. Current legal texts are linked from the licensing guides.
+The [licensing transition](LICENSING-TRANSITION.ko.md) and [1.1 clarification review](LICENSING-REVIEW-1.1.ko.md) describe the licensing decisions in Korean. The [public inventory](licensing/transition-2026-11-14-public.json) lists the files this extract covers. See the [licensing guide](../LICENSING.en.md) for the applicable terms.

@@ -224,7 +224,13 @@ query:
 
 ## 9 근거와 검증 상태
 
-[기준선](baseline.json)은 이 저장소의 0.2.0 명세 개정 두 개와 합성 검색 시험의 판정 및 결과 해시를 기록한다. 합성 시험은 인용을 제외한 경우와 증거가 부족한 경우도 포함한다. 7절 인수 시험은 미완료다. [관리대장][manifest]과 [이용 조건][license]을 참조한다.
+[기준선](baseline.json)은 TRACE-DM 0.2.0 명세의 두 개정본을 식별한다. 합성 검색 시험 7건에서 기대하는 판정 상태와 결과 해시를 기록한다.
+
+별도 시험은 인용 두 개로 시작한다. 첫 번째 경우에는 인용 하나를 남기고, 두 번째 경우에는 둘 다 삭제한다. 두 경우 모두 선택한 블록과 청크의 ID, 두 항목의 전체 바이트 수는 유지된다. 인용만으로 출처가 주장을 뒷받침하는지 판단할 수 없다.
+
+또 다른 시험은 선택 입력 하나를 제외한다. 판정 기록 스키마는 모든 필수 검사를 통과한 경우 `reduced`를 허용한다. 같은 입력을 제외한 상태에서 `complete`는 거부한다. 필수 무결성 검사까지 누락되면 `reduced`도 거부한다.
+
+7절의 인수 시험은 미완료다. [관리대장][manifest]과 [이용 조건][license]을 참조한다.
 
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md

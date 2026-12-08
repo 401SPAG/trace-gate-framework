@@ -45,4 +45,4 @@ Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서
 
 [10월 17일 교정 기록](status/TRACE-GATE-HARDENING-PUBLIC-20261017.json)에는 참조 패키지 1.2.0의 테스트 422건이 통과한 결과가 있습니다. [적합성 연결표](REFERENCE-IMPLEMENTATION.ko.md#9-교정-적합성-연결표--2026-10-17)에는 각 운영 환경에서 갖춰야 할 통제가 정리돼 있습니다. 호환성 변경은 [변경 이력](../CHANGELOG.md)을 확인하고 문서를 개정할 때는 과거 영수증과 합의를 보존하십시오.
 
-[라이선스 전환](LICENSING-TRANSITION.ko.md)과 [1.1 명확화 검토](LICENSING-REVIEW-1.1.ko.md)는 국문 이력 안내이며 현행 목록은 공개 경로를 다룹니다. 현행 법률 원문은 라이선스 안내에서 연결합니다.
+[라이선스 전환](LICENSING-TRANSITION.ko.md)과 [1.1 명확화 검토](LICENSING-REVIEW-1.1.ko.md)는 당시 라이선스 결정을 설명합니다. [공개 목록](licensing/transition-2026-11-14-public.json)에서 발췌 대상 파일을 확인할 수 있습니다. 적용 조건은 [라이선스 안내](../LICENSING.md)를 참조하십시오.

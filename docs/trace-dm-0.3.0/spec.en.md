@@ -224,7 +224,13 @@ After the synthetic trials, review the document access policy. Before adoption, 
 
 ## 9 Evidence and status
 
-The [baseline](baseline.json) identifies two revisions of the 0.2.0 specification in this repository. It records the decisions and result hashes from synthetic retrieval tests. The synthetic tests also cover omitted citations and missing evidence. The acceptance tests in section 7 remain open. See the [manifest][manifest] and [license][license].
+The [baseline](baseline.json) identifies two revisions of the TRACE-DM 0.2.0 specification. It gives the expected status and result hash for seven synthetic retrieval tests.
+
+A separate test starts with two citations. It keeps one citation in the first case and removes both in the second. In both cases, the IDs of the selected block and chunk and their total byte count stay the same. A citation alone does not show that a source supports a claim.
+
+Another test omits an optional input. The receipt schema accepts `reduced` when all mandatory checks pass. It rejects `complete` for the same omission. If the mandatory integrity check is missing, it also rejects `reduced`.
+
+The acceptance tests in section 7 remain open. See the [manifest][manifest] and the [license][license].
 
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
