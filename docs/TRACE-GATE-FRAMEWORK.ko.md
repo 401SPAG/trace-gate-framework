@@ -160,15 +160,15 @@ AI/LLM의 문서 접근은 [TRACE Document Management Subframework](subframework
 
 ```yaml
 allowed_write_roots:
-  - data/staging
-  - data/quarantine
-  - metrics
+  - example/drafts
+  - example/held
+  - example/checks
 
 forbidden_write_roots:
-  - data/official
-  - data/latest
-  - data/snapshots
-  - audit/history
+  - example/approved
+  - example/current
+  - example/revisions
+  - example/history
 
 authority_changes_allowed: false
 destructive_actions_allowed: false
@@ -182,10 +182,10 @@ destructive_actions_allowed: false
 
 권장 분리:
 
-- Collector: 후보 원자료만 작성
-- Promotion/Publisher: 승인된 후보만 공식 데이터로 승격
-- Report service: 공식 데이터를 읽어 보고서 생성
-- Registry owner: schema와 정책 변경
+- 작성자: 검토할 개정본 작성
+- 승인자: 검토한 개정본의 상태 변경 승인
+- 열람자: 승인된 개정본만 조회
+- 관리대장 책임자: 스키마와 정책 변경
 
 전환 기간에 임시 multi-writer가 필요하면 예외 기간, 충돌 처리, 종료 조건을 문서화한다.
 
@@ -247,7 +247,7 @@ flowchart LR
     A["Run Request"] --> B["Durable Receipt"]
     B --> C{"Lease 획득?"}
     C -->|"아니오"| D["Duplicate Active<br/>실행하지 않음"]
-    C -->|"예"| E["Collector 실행"]
+    C -->|"예"| E["후보 문서 작성"]
     E --> F{"성공?"}
     F -->|"예"| G["Immutable Staging"]
     F -->|"일시 실패"| H["Spool"]
@@ -401,10 +401,6 @@ rollback rehearsal이 실행되지 않았다면 “rollback 준비 완료”로 
 
 [TRACE Document Management Subframework](subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md)는 Context Rehydration, Evidence Chain과 Synchronized Truth를 문서 lifecycle에 적용한다. 문서 identity·revision·정본·projection을 분리하고, AI/LLM 접근 전에 목적·권한·민감도·freshness·context budget을 심사한다. 필요한 객체 그룹에만 선택적 embedding projection을 적용할 수 있으며 vector graph를 전역 필수요소로 요구하지 않는다. TRACE core의 Request Receipt와 Explicit Authorization을 대체하지 않으며 문서 관련 세부 Gate 결과를 Evidence Chain에 반환한다.
 
-#### TRACE-AH 하부 프레임
-
-[TRACE Agent Harness Subframework](subframeworks/TRACE-AGENT-HARNESS.ko.md)는 TRACE의 승인과 검증 계약을 실제 model·tool 실행 반복에 연결한다. typed output, scoped Tool Registry, budget, append-only checkpoint, verifier loop와 선택적 subagent 계약을 정의한다. 모델의 판단은 권한 또는 Gate 통과를 생성하지 않으며, 최종 authority promotion은 TRACE core에 남는다.
-
 ---
 
 ## 5. 세 개의 Plane으로 시스템을 설계한다
@@ -420,7 +416,7 @@ flowchart TB
 
     subgraph DP["Data Plane"]
         A["Source Adapter"]
-        C["Collector"]
+        C["문서 작성자"]
         ST["Immutable Staging"]
         Q["Spool·Quarantine"]
         O["Official Store"]
@@ -541,7 +537,7 @@ Gate마다 다음을 명시한다.
 |---|---|---|
 | 첫 자동 run | scheduler와 자격증명 확인 | staging 자동화 유지 |
 | 24시간 | 단기 주기·재시작·일시 장애 확인 | primary candidate |
-| 7~14일 | 시장일·주말·시간대·source 변동 확인 | primary 또는 official candidate |
+| 7~14일 | 평일·주말·시간대·source 변동 확인 | primary 또는 official candidate |
 | rollback rehearsal | 복구 절차 실증 | official 전환 승인 가능 |
 
 baseline 또는 수동 smoke 결과는 자동 관찰 KPI에서 분리한다.
@@ -921,7 +917,7 @@ official writer는 기존 시스템에 남아 있다.
 
 ### High Assurance
 
-데이터·금융·인프라·보안 중요 프로젝트에 적합하다.
+데이터 무결성과 접근 제어가 중요한 프로젝트에 적합하다.
 
 - append-only event ledger
 - content hash chain
@@ -949,7 +945,7 @@ official writer는 기존 시스템에 남아 있다.
 9. shadow timer와 KPI 측정을 시작한다.
 10. rollback rehearsal 후 별도 승인으로 권한을 승격한다.
 11. immutable handoff snapshot으로 다음 작업자에게 넘긴다.
-12. AI agent를 운영한다면 TRACE-AH Run Envelope와 Tool Registry를 연결한다.
+12. AI agent를 운영한다면 Core Run Envelope와 Tool Registry를 연결한다.
 13. Gate status를 수동으로 기록하지 않고 검증된 facts에서 evaluator로 생성한다.
 
 한 번에 모든 문서를 만들기보다, 실제 side effect를 통제하는 `Receipt`, `Boundary`, `Gate`, `Evidence` 네 가지부터 시작하는 것이 가장 효과적이다.

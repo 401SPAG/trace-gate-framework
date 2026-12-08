@@ -23,8 +23,8 @@ governance:
   custodian: repository
 time:
   created_at: '2026-08-03T00:00:00+09:00'
-  observed_at: '2026-12-08T03:43:40.915279+00:00'
-  updated_at: '2026-12-08T03:43:40.915279+00:00'
+  observed_at: '2026-12-08T10:59:32.165716+00:00'
+  updated_at: '2026-12-08T10:59:32.165716+00:00'
   effective_at: '2026-08-03T00:00:00+09:00'
 provenance:
   source_refs:
@@ -32,7 +32,7 @@ provenance:
   repository: 401SPAG/trace-gate-framework
   branch: null
   commit: null
-  tool_version: trace-gate-framework/2.1.0
+  tool_version: trace-gate-framework/3.0.0.dev0
 integrity:
   algorithm: sha256
   subjects: documents
@@ -42,7 +42,7 @@ validation:
   status: pass
   validator_id: trace-gate.managed-documents
   validator_version: 1.1.0
-  validated_at: '2026-12-08T03:43:40.915279+00:00'
+  validated_at: '2026-12-08T10:59:32.165716+00:00'
   warnings: 0
   failures: 0
 lineage:
@@ -58,7 +58,7 @@ storage:
 freshness:
   mode: event_driven
   status: current
-  evaluated_at: '2026-12-08T03:43:40.915279+00:00'
+  evaluated_at: '2026-12-08T10:59:32.165716+00:00'
   reason: Registered documents are verified against canonical repository content
 access:
   sensitivity: public
@@ -75,7 +75,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.README
     artifact_type: markdown_document
-    revision_id: REV.SHA256.6ff2d2b399342ce9
+    revision_id: REV.SHA256.ba3f453a5b51e22e
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -94,8 +94,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:32:29.588147+00:00'
-    updated_at: '2026-11-26T20:32:29.588147+00:00'
+    observed_at: '2026-12-08T10:59:32.165716+00:00'
+    updated_at: '2026-12-08T10:59:32.165716+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -103,17 +103,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 6ff2d2b399342ce943566dbc270ce77b3d3066435eb3770383355ca35ff71d56
-    size_bytes: 8161
+    sha256: ba3f453a5b51e22e76a76d88d2b745a6d8dc4eadcb61701368bd1c2d90ee1999
+    size_bytes: 7890
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:32:29.588147+00:00'
+    validated_at: '2026-12-08T10:59:32.165716+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -131,7 +131,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    evaluated_at: '2026-12-08T10:59:32.165716+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -159,8 +159,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -168,7 +168,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
     sha256: 99d886c04957c12f73d275bf7ca383838f016efef2c374edd45f932ae203d632
@@ -178,7 +178,7 @@ documents:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -196,7 +196,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -205,7 +205,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.CHANGELOG
     artifact_type: markdown_document
-    revision_id: REV.SHA256.3a2081b970eaa5d5
+    revision_id: REV.SHA256.5c48ad6a1c6e12e5
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -223,8 +223,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:32:29.588147+00:00'
-    updated_at: '2026-11-26T20:32:29.588147+00:00'
+    observed_at: '2026-12-08T10:59:32.165716+00:00'
+    updated_at: '2026-12-08T10:59:32.165716+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -232,17 +232,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 3a2081b970eaa5d57cf13663c1fa29d8893c2a7051fe08d3d96cd671b1648402
-    size_bytes: 9841
+    sha256: 5c48ad6a1c6e12e59a12c6d341400d53af989322fc626bd7e9d39276b56f55a5
+    size_bytes: 10388
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:32:29.588147+00:00'
+    validated_at: '2026-12-08T10:59:32.165716+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -260,7 +260,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    evaluated_at: '2026-12-08T10:59:32.165716+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -269,7 +269,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.CORE.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.9fa0ed95edb9456c
+    revision_id: REV.SHA256.5f173c1c73552a66
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -287,8 +287,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -296,17 +296,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 9fa0ed95edb9456c0e35e8c22dc35e7c5b3a7186d35c4c4fca314a225a635196
-    size_bytes: 33023
+    sha256: 5f173c1c73552a6600b22236367661c4b7e9e8a465bca00caef904cfeea5b758
+    size_bytes: 32576
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -322,7 +322,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -331,7 +331,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.REFERENCE.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.a9debe5378969a3f
+    revision_id: REV.SHA256.58be5354c436dd80
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -349,8 +349,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:32:29.588147+00:00'
-    updated_at: '2026-11-26T20:32:29.588147+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -358,17 +358,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: a9debe5378969a3f7d64611180b3cadf7bcedc5e5ca4d5de151fd8102d136b97
-    size_bytes: 18757
+    sha256: 58be5354c436dd80b4e1af059687d4eb495d58d8a6030fab4e8e2d1809f2704e
+    size_bytes: 18144
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:32:29.588147+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -386,7 +386,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -395,7 +395,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.SUBFRAMEWORK.DM.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.a0ad78879dc7a307
+    revision_id: REV.SHA256.699d8f516765e93f
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -413,8 +413,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -422,17 +422,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: a0ad78879dc7a30728abc8181c9c3678882a19cf0fc1c405af916081675e85a6
-    size_bytes: 53524
+    sha256: 699d8f516765e93f97ae0962fc76438ca00cb595905ac4c4e220dacc36a77181
+    size_bytes: 53187
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -450,71 +450,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
-    reason: content digest and size match the canonical file
-  access:
-    sensitivity: public
-    contains_secrets: false
-    access_policy_ref: POLICY.PUBLIC-REPOSITORY
-- identity:
-    artifact_id: DOC.TRACE-GATE.SUBFRAMEWORK.AH.KO
-    artifact_type: markdown_document
-    revision_id: REV.SHA256.3ea48697b99fcf67
-    schema_version: 0.2.0
-  scope:
-    system: trace-gate-framework
-    domain: trace-ah
-    stage: published
-    purpose: Normative TRACE Agent Harness specification
-    classification: public
-  governance:
-    owner: D. JEONG
-    producer: maintainer
-    approvers:
-    - maintainer
-    validators:
-    - trace-gate.managed-documents
-    custodian: repository
-  time:
-    created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
-    effective_at: '2026-08-03T00:00:00+09:00'
-  provenance:
-    source_refs:
-    - docs/subframeworks/TRACE-AGENT-HARNESS.ko.md
-    repository: 401SPAG/trace-gate-framework
-    branch: null
-    commit: null
-    tool_version: trace-gate-framework/2.1.0
-  integrity:
-    algorithm: sha256
-    sha256: 3ea48697b99fcf674ed7fe2338b92d57cbab2e10d9ace7ceae9651411f048487
-    size_bytes: 14406
-    signature_status: not_configured
-  validation:
-    status: pass
-    validator_id: trace-gate.managed-documents
-    validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
-    warnings: 0
-    failures: 0
-  lineage:
-    parent_artifact_ids:
-    - DOC.TRACE-GATE.CORE.KO
-    supersedes: []
-    relations:
-    - implements
-    sequence: null
-  storage:
-    canonical_location: docs/subframeworks/TRACE-AGENT-HARNESS.ko.md
-    replicas: []
-    retention_class: governance_ledger
-    legal_hold: false
-  freshness:
-    mode: event_driven
-    status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -523,7 +459,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.EXAMPLES.README
     artifact_type: markdown_document
-    revision_id: REV.SHA256.6b16b581afdf0fd2
+    revision_id: REV.SHA256.f70b6dde9e216d5a
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -542,8 +478,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -551,17 +487,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 6b16b581afdf0fd2653dc0c32aca3837f3ef5b611c26e6aa3dd98250182ed1d4
-    size_bytes: 1733
+    sha256: f70b6dde9e216d5aa14dd79e08c90ed62afff5a1be6929e3b9088cf8bf2150d9
+    size_bytes: 1685
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -579,7 +515,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -606,8 +542,8 @@ documents:
     custodian: repository
   time:
     created_at: null
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-08-03T00:00:00+09:00'
   provenance:
     source_refs:
@@ -615,7 +551,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
     sha256: 747999d879c14326690f8ed0866d5a7bfd12963f09772297c68fd917e3414e16
@@ -625,7 +561,7 @@ documents:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -643,7 +579,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -670,8 +606,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-10-17T00:00:00+09:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: null
   provenance:
     source_refs:
@@ -679,7 +615,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
     sha256: dec67b77b41470f78ce8da5af8f1a5ccb9bbdab7cee090e4f11b4bf93c6bbe28
@@ -689,7 +625,7 @@ documents:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -707,7 +643,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -716,7 +652,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.LICENSING
     artifact_type: markdown_document
-    revision_id: REV.SHA256.a5f9a5c6fd602dcc
+    revision_id: REV.SHA256.0035a5b6db98a3fb
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -736,8 +672,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-13T19:19:05.686183+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T10:07:29.009130+00:00'
+    updated_at: '2026-12-08T10:07:29.009130+00:00'
     effective_at: '2026-11-13T19:19:05.686183+00:00'
   provenance:
     source_refs:
@@ -745,17 +681,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: a5f9a5c6fd602dccd092ffb184d52b2a4fd1306abc09bff6d56b8054c2418c62
-    size_bytes: 7544
+    sha256: 0035a5b6db98a3fb6728a4118aa7e503d1b3fab1e1ee9c0e7917e4cc8a3d6ea6
+    size_bytes: 7538
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T10:07:29.009130+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -772,7 +708,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T10:07:29.009130+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -781,7 +717,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.LICENSING-TRANSITION.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.f22ae8130399d2ac
+    revision_id: REV.SHA256.f3d59939a301e4e7
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -799,8 +735,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-13T19:19:05.686183+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-13T19:19:05.686183+00:00'
   provenance:
     source_refs:
@@ -808,17 +744,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: f22ae8130399d2ac4fb6152b0d73e052f8bfeb2347783a6cfe01892b497a0002
-    size_bytes: 4781
+    sha256: f3d59939a301e4e78f58f7944954ce4289fc5893ed0c5305161e748ac32498f2
+    size_bytes: 4749
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -835,7 +771,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -844,7 +780,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.LICENSING-REVIEW.1.1.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.767cbd7fd34156c1
+    revision_id: REV.SHA256.07ab60a3d6c42198
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -863,8 +799,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-13T19:35:32.001063+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-13T19:35:32.001063+00:00'
   provenance:
     source_refs:
@@ -872,17 +808,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 767cbd7fd34156c134bbcaee1d3c5c7d4290ac47e01fca271daeb07604856677
-    size_bytes: 8592
+    sha256: 07ab60a3d6c4219817150e98c01b31ec9d22e862984715521ff91f222e0ea2b5
+    size_bytes: 8534
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -900,7 +836,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -909,7 +845,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.README.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.6058069e55978988
+    revision_id: REV.SHA256.f12a2adce2d6b622
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -928,8 +864,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:32:29.588147+00:00'
-    updated_at: '2026-11-26T20:32:29.588147+00:00'
+    observed_at: '2026-12-08T10:59:32.165716+00:00'
+    updated_at: '2026-12-08T10:59:32.165716+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -938,7 +874,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: README.md
       revision_id: REV.SHA256.90b6ce85aff266e8
@@ -946,14 +882,14 @@ documents:
       scope: translation_of
   integrity:
     algorithm: sha256
-    sha256: 6058069e559789886214eaf007b5b60b05753f484d597af58874bd1deae5739e
-    size_bytes: 8792
+    sha256: f12a2adce2d6b622f2aa38a4d81fafaf923f2079f7dc2420ccdda6fe363ed799
+    size_bytes: 8546
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:32:29.588147+00:00'
+    validated_at: '2026-12-08T10:59:32.165716+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -971,7 +907,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    evaluated_at: '2026-12-08T10:59:32.165716+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -999,8 +935,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1009,7 +945,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: CONTRIBUTING.md
       revision_id: REV.SHA256.822d091f8e0122b5
@@ -1024,7 +960,7 @@ documents:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1042,7 +978,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1051,7 +987,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.LICENSING.EN
     artifact_type: markdown_document
-    revision_id: REV.SHA256.459b9ed456898d22
+    revision_id: REV.SHA256.9f643f6d6f16bcfe
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1070,8 +1006,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T10:07:29.009130+00:00'
+    updated_at: '2026-12-08T10:07:29.009130+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1080,7 +1016,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: LICENSING.md
       revision_id: REV.SHA256.96bc8cc012398433
@@ -1088,14 +1024,14 @@ documents:
       scope: translation_of
   integrity:
     algorithm: sha256
-    sha256: 459b9ed456898d22eb26b096f0765b51834f226ff52ca44425d5fa481290766c
-    size_bytes: 7783
+    sha256: 9f643f6d6f16bcfed1d569a745db7a6ac86d94365f725fa821e6cb9665fdb3cf
+    size_bytes: 7785
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T10:07:29.009130+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1113,7 +1049,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T10:07:29.009130+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1122,7 +1058,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.EXAMPLES.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.fbf0809ebbe33936
+    revision_id: REV.SHA256.e4b030d69c2982b8
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1141,8 +1077,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1151,7 +1087,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: examples/README.md
       revision_id: REV.SHA256.74521ff8ee524146
@@ -1159,14 +1095,14 @@ documents:
       scope: translation_of
   integrity:
     algorithm: sha256
-    sha256: fbf0809ebbe339363a3381d0bc6ab0251ae40ead836c4e2ff2ad353cf1f7613c
-    size_bytes: 1860
+    sha256: e4b030d69c2982b824a3a44bc1c6fe06d898c473595e8664561dd7bfbf25e03e
+    size_bytes: 1830
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1184,7 +1120,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1193,7 +1129,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.DOCS-INDEX.EN
     artifact_type: markdown_document
-    revision_id: REV.SHA256.3792b77cf0a8d999
+    revision_id: REV.SHA256.5df56c59cfaab6be
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1212,8 +1148,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1222,7 +1158,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     reference_source:
       location: docs/TRACE-GATE-FRAMEWORK.ko.md
       revision_id: REV.SHA256.81028798b136265b
@@ -1230,14 +1166,14 @@ documents:
       scope: references
   integrity:
     algorithm: sha256
-    sha256: 3792b77cf0a8d9999ef827bdee167ddd86718353d0eb8f4afaf3d4cc6d9b8e2e
-    size_bytes: 4963
+    sha256: 5df56c59cfaab6be4a67e3de05184207c680773968083b39776b418751306087
+    size_bytes: 4861
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1255,7 +1191,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1264,7 +1200,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.DOCS-INDEX.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.683abf0f1c298e0b
+    revision_id: REV.SHA256.910d8afa77d93eae
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1283,8 +1219,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:15:17.906894+00:00'
-    updated_at: '2026-11-26T20:15:17.906894+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1293,7 +1229,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: docs/README.md
       revision_id: REV.SHA256.8a4cbb466758bc6c
@@ -1301,14 +1237,14 @@ documents:
       scope: translation_of
   integrity:
     algorithm: sha256
-    sha256: 683abf0f1c298e0b8c0062ba08f429f29aa5c003376b0b087f02adb2f5a4f6e1
-    size_bytes: 5095
+    sha256: 910d8afa77d93eae6cac6682bf6c7326a5e134eecd45bd9ae5b78929dba8b3c5
+    size_bytes: 4963
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:15:17.906894+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1326,7 +1262,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:15:17.906894+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1335,7 +1271,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-GATE.REFERENCE-IMPLEMENTATION.EN
     artifact_type: markdown_document
-    revision_id: REV.SHA256.d9de995554a1b85f
+    revision_id: REV.SHA256.08123a43d934d1a8
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1354,8 +1290,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-11-14T08:29:58.609548+00:00'
-    observed_at: '2026-11-26T20:32:29.588147+00:00'
-    updated_at: '2026-11-26T20:32:29.588147+00:00'
+    observed_at: '2026-12-08T06:21:42.151529+00:00'
+    updated_at: '2026-12-08T06:21:42.151529+00:00'
     effective_at: '2026-11-14T08:29:58.609548+00:00'
   provenance:
     source_refs:
@@ -1364,7 +1300,7 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
     translation_source:
       location: docs/REFERENCE-IMPLEMENTATION.ko.md
       revision_id: REV.SHA256.b07b2ccf3acf7b42
@@ -1372,14 +1308,14 @@ documents:
       scope: summary_translation_of
   integrity:
     algorithm: sha256
-    sha256: d9de995554a1b85f4457a49ac10873898f41df5d510dd66c7537d533c8f402e7
-    size_bytes: 10344
+    sha256: 08123a43d934d1a80dc00e883f7dd8c7a59c557cdb14cc67609c7c212c5e8683
+    size_bytes: 10170
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-11-26T20:32:29.588147+00:00'
+    validated_at: '2026-12-08T06:21:42.151529+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1397,7 +1333,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-11-26T20:32:29.588147+00:00'
+    evaluated_at: '2026-12-08T06:21:42.151529+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1406,7 +1342,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.EN
     artifact_type: markdown_document
-    revision_id: REV.SHA256.54c81aa4af608e16
+    revision_id: REV.SHA256.f1760828ca566a1e
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1425,8 +1361,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-12-06T18:55:03.889047+00:00'
-    observed_at: '2026-12-08T03:43:40.915279+00:00'
-    updated_at: '2026-12-08T03:43:40.915279+00:00'
+    observed_at: '2026-12-08T10:59:32.165716+00:00'
+    updated_at: '2026-12-08T10:59:32.165716+00:00'
     effective_at: '2026-12-06T18:55:03.889047+00:00'
   provenance:
     source_refs:
@@ -1435,17 +1371,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 54c81aa4af608e1622ad6262b96c0cbe569fbb4e21d6b3280c2b646347235496
-    size_bytes: 21622
+    sha256: f1760828ca566a1ed8b0fc4cfe2bf92b96a7fab439e06454ee64d31f62d6c003
+    size_bytes: 21125
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-12-08T03:43:40.915279+00:00'
+    validated_at: '2026-12-08T10:59:32.165716+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1463,7 +1399,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-12-08T03:43:40.915279+00:00'
+    evaluated_at: '2026-12-08T10:59:32.165716+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public
@@ -1472,7 +1408,7 @@ documents:
 - identity:
     artifact_id: DOC.TRACE-DM.REVISION-PROPOSAL.KO
     artifact_type: markdown_document
-    revision_id: REV.SHA256.6450655331a4c63d
+    revision_id: REV.SHA256.117da9d5c8b46860
     schema_version: 0.2.0
   scope:
     system: trace-gate-framework
@@ -1491,8 +1427,8 @@ documents:
     custodian: repository
   time:
     created_at: '2026-12-06T18:55:03.889047+00:00'
-    observed_at: '2026-12-08T03:43:40.915279+00:00'
-    updated_at: '2026-12-08T03:43:40.915279+00:00'
+    observed_at: '2026-12-08T10:59:32.165716+00:00'
+    updated_at: '2026-12-08T10:59:32.165716+00:00'
     effective_at: '2026-12-06T18:55:03.889047+00:00'
   provenance:
     source_refs:
@@ -1501,17 +1437,17 @@ documents:
     repository: 401SPAG/trace-gate-framework
     branch: null
     commit: null
-    tool_version: trace-gate-framework/2.1.0
+    tool_version: trace-gate-framework/3.0.0.dev0
   integrity:
     algorithm: sha256
-    sha256: 6450655331a4c63df5b3c919143bf58757b63f5d8ec0cfc5f4547ca802a5c610
-    size_bytes: 23627
+    sha256: 117da9d5c8b4686091e8eca6264311354b5aed873eb0a266dc129fd685085bcc
+    size_bytes: 22835
     signature_status: not_configured
   validation:
     status: pass
     validator_id: trace-gate.managed-documents
     validator_version: 1.1.0
-    validated_at: '2026-12-08T03:43:40.915279+00:00'
+    validated_at: '2026-12-08T10:59:32.165716+00:00'
     warnings: 0
     failures: 0
   lineage:
@@ -1529,7 +1465,7 @@ documents:
   freshness:
     mode: event_driven
     status: current
-    evaluated_at: '2026-12-08T03:43:40.915279+00:00'
+    evaluated_at: '2026-12-08T10:59:32.165716+00:00'
     reason: content digest and size match the canonical file
   access:
     sensitivity: public

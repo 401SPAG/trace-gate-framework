@@ -1,16 +1,16 @@
-# TRACE-DM 0.3.0 proposed specification
+# TRACE-DM 0.3.0 reference specification
 
-Review only · Based on draft 4 · No runtime changes
+Local reference implementation · Based on draft 4
 
 ## 1 Scope
 
-This draft shows five TRACE-DM configurations. Each configuration includes document control. Each document group can use vector search, relation search, or the two functions together.
+This specification defines five TRACE-DM configurations. Each configuration includes document control. Each document group can use vector search, relation search, or the two functions together.
 
-Use [TRACE-DM 0.2.0][dm] for all requirements that this draft does not change. Use TRACE Core 1.1.0 for approval. A satisfactory check gives no approval for publication, deployment, external transfer, or operational writes.
+Use [TRACE-DM 0.2.0][dm] for all requirements that this specification does not change. Use TRACE Core 1.1.0 for approval. A satisfactory check gives no approval for publication, deployment, external transfer, or operational writes.
 
-Sections 2 to 7 give the requirements of this draft. In these sections, instructions and “must” show mandatory requirements after adoption. “Can” shows a capability or an option. The author recommends the trial sequence in section 8.
+Sections 2 to 7 give the requirements of this specification. In these sections, instructions and “must” show mandatory requirements after adoption. “Can” shows a capability or an option. The author recommends the trial sequence in section 8.
 
-| Sections in 0.2.0 | Change in this draft |
+| Sections in 0.2.0 | Change in this specification |
 |---|---|
 | 1–8 and 14–19 | Use access and recovery controls for indexes. |
 | 9 and 23 | Add relation search with two or more links. |
@@ -58,7 +58,7 @@ If the validator cannot use the specified version, issue a rejection receipt und
 
 Do the applicable checks from G00 to G12. For vector search, do G13 and G14. Before the search, examine the access rights. Immediately before you send the result, examine the access rights again.
 
-| Check in this draft | Time | Items for the check |
+| Check in this specification | Time | Items for the check |
 |---|---|---|
 | TRACE.DM.G15.CAPABILITY | Before each 0.3.0 request | Request, policy, and validator versions. Group, configuration, mandatory functions, and conditions for a reduced result. |
 | TRACE.DM.G16.RELATIONS | During relation search | Access rights for each item in the path, evidence, relation status, revisions, and search limits. |
@@ -109,7 +109,7 @@ query:
 
 ## 4 Result and decision receipt
 
-A receipt in this draft is a record of the checks and the decision. **Validator** — Record the request ID and hash. Record the revisions and hashes of the policy and configuration. Identify the validator, the time of the check, the source revisions, and the index versions.
+A receipt in this specification is a record of the checks and the decision. **Validator** — Record the request ID and hash. Record the revisions and hashes of the policy and configuration. Identify the validator, the time of the check, the source revisions, and the index versions.
 
 Record the mandatory checks. Record the result of each check. For each check without a result, record the cause. Record the result hash. Identify the evidence and the rule for the decision. Show how you used the rule and the evidence to make the decision.
 
@@ -220,29 +220,27 @@ If access rights increase or an ID or revision is missing, stop migration. If a 
 
 Test isolated copies. Compare base and relations first. Then test all five configurations with permitted records. Keep existing services and disabled features unchanged.
 
-After the project trials, examine the global instructions. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This draft gives no decision about the database, package version, or transfer date.
+After the synthetic trials, review the document access policy. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This specification gives no decision about the database, package version, or transfer date.
 
 ## 9 Evidence and status
 
-The previous specification has Git file ID `6f93e58`. At commit `eb25e7f`, the Git file ID is `49ca2a7`. The two files show version 0.2.0.
+The [baseline](baseline.json) identifies two revisions of the TRACE-DM 0.2.0 specification. It gives the expected status and result hash for seven synthetic retrieval tests.
 
-In the trial for draft 1, the example in the test had no `purpose` field. Thus, the 0.2.0 validator stopped with `KeyError`. It gave no rejection receipt for the version. Section 3.1 gives the procedure for validator selection.
+A separate test starts with two citations. It keeps one citation in the first case and removes both in the second. In both cases, the IDs of the selected block and chunk and their total byte count stay the same. A citation alone does not show that a source supports a claim.
 
-The [baseline](baseline.json) identifies both revisions, draft 4 and seven recomputed decision digests. Two other fixtures raise expected exceptions. These digests come from replay, not historical receipts. Section 7 remains open. See the [manifest][manifest] and [license][license].
+Another test omits an optional input. The receipt schema accepts `reduced` when all mandatory checks pass. It rejects `complete` for the same omission. If the mandatory integrity check is missing, it also rejects `reduced`.
 
-In JNB rounds 9 to 18, all ten receipt files matched the archived bytes. Each retained the decision `warn`. Round 12 used the full historical generator. The other nine used the historical receipt expressions.
+For the local reference implementation, the adoption decision uses the available historical comparisons and the tests for all five configurations. The owner excluded comparisons whose original operating evidence could not be recovered. Record these comparisons as excluded. Omit them from both the number of tests evaluated and the number passed. Retain earlier decisions and failure records. This exclusion applies only to this adoption decision. See the [manifest][manifest] and the [license][license].
 
-For the separate 170 records, each archive file matched its Git blob. Historical receipt expressions reproduced 46 files. The edits that originally wrote the records reproduced 102 more. Of the remaining 22 files, seven also matched after replay of a Git commit patch. For the other 15, only the archived bytes were confirmed. The baseline records reference checks separately. An output match does not verify the complete historical decision process.
+### Local reference implementation
 
-The next JNB trial reproduced 14 more receipt files, for a total of 162 of 170. Of the eight remaining files, seven matched a replayed Git commit patch. One matched only the archived Git blob. Three market report generators reproduced receipt bytes from verified input files. Two dashboard checks also ran against historical HTML and model data. Five additional input digests matched. There are 26 missing input digests across 23 records. See the follow-up entry in the [baseline](baseline.json).
+Use `trace_gate.dm_query.QueryService.query` for 0.3.0. Put `QueryService.legacy` in front of each pinned 0.2.0 handler. The host must pass the authenticated principal and a consistent current grant and group snapshot. Read the grant from the authority on each call. The approved selector fixes the target IDs, group, vector model and query vector. The source provider owns document revision hashes, readers, deletions and the ordered link ledger. A model identifier includes its version. Link corrections refer to the digest of the previous link record.
 
-A later trial reproduced two more receipts. Historical calendar responses and changes reproduced three revisions of one receipt. A separate trial used the original three PDFs and four archived timestamps. All three registered PDFs and the receipt matched their archived bytes. The total is 164 of 170 receipts. Six receipts still have only a Git patch match for their authoring process. Of the 26 input digests open at the start of this trial, 13 now match and 13 remain open. See the [baseline](baseline.json) for the evidence counts.
+The base package needs no projection driver. Run the [base example](../../examples/document_query.py). For the reference vector and relation stores, install the distribution built from `drivers/sqlite`. Use one SQLite path for `unified` or two independent paths for `split`. Call `ProjectionStore.rebuild` with the output of `projected` for the current revision. Repeat the rebuild after a restore. Each query compares the checkpoints and record content with the current authority. Old projections cannot grant access. The driver reads a group projection into memory and is intended for small, bounded groups.
 
-Three historical edits reproduced receipt 117. All three input hashes matched, including the recovered print document. Text and rendered pixels matched the source PDF on all 30 pages at 144 dpi. The document number and approval to send were pending. Receipt 117 was already one of the 164 authoring matches. The number of records with all referenced hashes verified increased to 130. The Dropbox search for the other 12 inputs yielded no further hash matches. One earlier KPI file matched the size but had a different hash.
+Keep the receipt, detached MAC, result and evidence in the protected audit sink. Use `verified_result` before delivery. `FileAudit` stores each exchange once. Keep the MAC key in one trusted service boundary. Both the issuer and verifier can create a MAC. Remove a revoked issuer from the caller's key map. Return only approved fields to a client. For separate trust domains use an independently approved issuer authentication scheme.
 
-Eight archived edits reproduced the six remaining receipt files. All 170 receipt files now match their originals byte for byte. Four related input packets and the reconstructed request for receipt 35 matched their recorded hashes. The input packet for receipt 35 is still missing. All referenced hashes are now verified for 134 receipts. The replay preserved four failures, the legal review condition for receipt 35, and the user confirmation for receipt 40. The test did not call the cloud model.
-
-At the user’s request, the JNB input review excludes the seven originals listed in revision 10. These inputs occur in receipts 35, 49, 55, 91, 92, 93 and 94. No original on this list requires collection. Their hashes remain unverified. The exclusion applies only to this input review. The 170 reproduced receipts retain their historical decisions.
+The synthetic installation test uses a minimum recall@5 of 0.95 for int8 ranking against exhaustive cosine ranking. The recovery criterion is zero released stale or revoked items during partial rebuild or restoration. These are reference test criteria. An operator must set the workload, quality target and recovery time for the selected service.
 
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md

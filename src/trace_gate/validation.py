@@ -231,6 +231,10 @@ def semantic_errors(name: str, value: dict[str, Any]) -> list[str]:
 
 
 def validate_value(name: str, value: dict[str, Any]) -> None:
+    if name == "document-access-intent.yaml" and isinstance(value, dict):
+        if ("contract" in value or "contract_version" in value
+                or value.get("schema_version", "0.2.0") != "0.2.0"):
+            raise ValueError("UNSUPPORTED_VERSION: use the versioned document query endpoint")
     schema_name = SCHEMA_MAPPINGS.get(name)
     if schema_name is None:
         raise ValueError(f"no schema mapping for {name}")
@@ -251,7 +255,7 @@ def validate_value(name: str, value: dict[str, Any]) -> None:
             else:
                 from .migration import semantic_errors as migration_errors
                 messages.extend(migration_errors(name, value))
-    else:
+    elif not schema_errors:
         messages.extend(semantic_errors(name, value))
     if messages:
         raise ValueError(f"{name}: " + "; ".join(messages))

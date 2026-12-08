@@ -128,55 +128,19 @@ def test_legacy_replay(monkeypatch):
     assert observed == baseline["recomputed"]
 
 
-def test_jnb_replay_preserves_warnings_and_separates_overlapping_evidence():
-    replay = load("baseline")["jnb_replay"]
-    rounds = replay["rounds"]
-    assert [item["round"] for item in rounds] == list(range(9, 19))
-    assert all(item["decision"] == "warn" for item in rounds)
-    assert [item["round"] for item in rounds if item["mode"] == "full_historical_generator"] == [12]
-    assert rounds[3]["sha256"] == "ebd3ed59db33454cd7be1c5affd39f19df200e19b86712bf3840050dd0beedae"
-
-    records = replay["separate_records"]
-    methods = records["authoring"]
-    assert records["archive_blob_equal"] == records["records"] == sum(methods.values()) == 170
-    assert records["authoring_byte_equal"] == records["records"] - methods["no_authoring_replay"]
-    assert sum(records["reference_checks"].values()) == records["records"]
-    assert 0 <= records["git_commit_patch_only"] <= min(
-        methods["no_authoring_replay"], records["git_commit_patches_equal"]
-    )
-
-
-def test_jnb_replay_followups_continue_the_preserved_baseline():
+def test_public_replay_inventory_is_limited_to_framework_fixtures():
     baseline = load("baseline")
-    initial = baseline["jnb_replay"]
-    records = initial["separate_records"]
-    parent = initial["private_manifest_sha256"]
-    matches = records["authoring_byte_equal"]
-    missing = records["unavailable_distinct_reference_digests"]
-    for update in baseline["jnb_replay_followups"]:
-        assert update["parent_private_manifest_sha256"] == parent
-        assert update["prior_authoring_matches"] == matches
-        matches += update["additional_authoring_matches"]
-        assert matches == update["cumulative_authoring_matches"]
-        assert matches + update["git_commit_patch_only"] + update["archive_comparison_only"] == update["records"]
-        assert update["records"] == records["records"] == sum(update["reference_checks"].values())
-        missing -= update["additional_verified_input_digests"]
-        assert missing == update["unavailable_distinct_reference_digests"]
-        parent = update["private_manifest_sha256"]
+    assert set(baseline) == {"revisions", "recomputed"}
+    for record in baseline["revisions"].values():
+        assert set(record) == {"commit", "blob", "path", "sha256", "size_bytes"}
+        assert record["path"] == "docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md"
 
 
-def test_jnb_scope_exclusion_does_not_count_as_input_verification():
-    revisions = {r["evidence_revision"]: r for r in load("baseline")["jnb_replay_followups"]}
-    before = revisions["REV.20261208.10"]
-    after = revisions["REV.20261208.11"]
-    scope = after["input_verdict_scope"]
-
-    assert scope["decision"] == "exclude_from_input_verdict"
-    assert scope["affected_receipts"] == [35, 49, 55, 91, 92, 93, 94]
-    excluded = scope["excluded_distinct_input_digests"]
-    assert excluded == after["unavailable_distinct_reference_digests"] == 7
-    assert scope["outstanding_required_input_digests"] == 0
-    assert after["additional_verified_input_digests"] == 0
-    assert after["reference_checks"] == before["reference_checks"] == {
-        "complete": 134, "partial": 7, "no_digest": 29,
-    }
+def test_excluding_an_optional_input_cannot_complete_the_receipt():
+    receipt = load("receipt.example")
+    receipt["omitted"] = [{"function": "vector", "scope": "synthetic appendix"}]
+    assert not RECEIPT.is_valid(receipt)
+    receipt.update(decision="reduced", code="OPTIONAL_UNAVAILABLE")
+    RECEIPT.validate(receipt)
+    del receipt["checks"]["TRACE.DM.G04.INTEGRITY"]
+    assert not RECEIPT.is_valid(receipt)

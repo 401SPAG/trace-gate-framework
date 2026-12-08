@@ -7,8 +7,8 @@
       "artifact_id": "ART.SRC.1",
       "revision": 1,
       "kind": "source",
-      "sha256": "30ed6a816742a7ca2e32d89d59943e6f7672a6e6993b136584baac791c07c6d6",
-      "size_bytes": 46,
+      "sha256": "0874cf01bb6254be78357580753e4abc87c30382f4b36e1ab5ac729f39927204",
+      "size_bytes": 40,
       "media_type": "text/plain",
       "tenant_id": "example",
       "sensitivity": "public",
@@ -21,19 +21,19 @@
       "artifact_id": "ART.BLOCK.1",
       "revision": 1,
       "kind": "block",
-      "sha256": "30ed6a816742a7ca2e32d89d59943e6f7672a6e6993b136584baac791c07c6d6",
-      "size_bytes": 46,
+      "sha256": "0874cf01bb6254be78357580753e4abc87c30382f4b36e1ab5ac729f39927204",
+      "size_bytes": 40,
       "media_type": "text/plain",
       "tenant_id": "example",
       "sensitivity": "public",
       "observed_at": "2026-01-01T00:00:00Z",
       "locator": {
         "source_id": "SRC.1",
-        "source_sha256": "30ed6a816742a7ca2e32d89d59943e6f7672a6e6993b136584baac791c07c6d6",
+        "source_sha256": "0874cf01bb6254be78357580753e4abc87c30382f4b36e1ab5ac729f39927204",
         "selector": {
           "type": "text",
           "start": 0,
-          "end": 46,
+          "end": 40,
           "encoding": "unicode_codepoints"
         }
       },
@@ -44,19 +44,19 @@
       "artifact_id": "ART.CHUNK.1",
       "revision": 1,
       "kind": "chunk",
-      "sha256": "30ed6a816742a7ca2e32d89d59943e6f7672a6e6993b136584baac791c07c6d6",
-      "size_bytes": 46,
+      "sha256": "0874cf01bb6254be78357580753e4abc87c30382f4b36e1ab5ac729f39927204",
+      "size_bytes": 40,
       "media_type": "text/plain",
       "tenant_id": "example",
       "sensitivity": "public",
       "observed_at": "2026-01-01T00:00:00Z",
       "locator": {
         "source_id": "SRC.1",
-        "source_sha256": "30ed6a816742a7ca2e32d89d59943e6f7672a6e6993b136584baac791c07c6d6",
+        "source_sha256": "0874cf01bb6254be78357580753e4abc87c30382f4b36e1ab5ac729f39927204",
         "selector": {
           "type": "text",
           "start": 0,
-          "end": 46,
+          "end": 40,
           "encoding": "unicode_codepoints"
         }
       },
@@ -67,8 +67,8 @@
       "artifact_id": "ART.CLAIM.1",
       "revision": 1,
       "kind": "claim",
-      "sha256": "4b2849674721175996c248ea60c2402e3297812f19514fa1903a000860cb5361",
-      "size_bytes": 24,
+      "sha256": "41f097833d4539fbe52b5d435cd858c360f2d7200223938f7e792a6ec84b134e",
+      "size_bytes": 21,
       "media_type": "text/plain",
       "tenant_id": "example",
       "sensitivity": "public",
@@ -84,7 +84,7 @@
       "type": "part_of",
       "status": "structural",
       "review_ref": null,
-      "scope": "synthetic example; not current economic data"
+      "scope": "Synthetic document example"
     },
     {
       "from": "CHUNK.1",
@@ -92,7 +92,7 @@
       "type": "part_of",
       "status": "structural",
       "review_ref": null,
-      "scope": "synthetic example; not current economic data"
+      "scope": "Synthetic document example"
     },
     {
       "from": "CHUNK.1",
@@ -100,7 +100,7 @@
       "type": "derived_from",
       "status": "structural",
       "review_ref": null,
-      "scope": "synthetic example; not current economic data"
+      "scope": "Synthetic document example"
     },
     {
       "from": "CHUNK.1",
@@ -108,7 +108,7 @@
       "type": "supports",
       "status": "candidate",
       "review_ref": null,
-      "scope": "synthetic example; not current economic data"
+      "scope": "Synthetic document example"
     }
   ],
   "agents": [

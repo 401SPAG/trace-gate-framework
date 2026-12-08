@@ -23,11 +23,11 @@ The migration extractor opens the verified gzip snapshot with `mode="rb"`. The a
 
 | Location | Role |
 |---|---|
-| `schemas/trace-gate.schema.json` | Core, DM and AH contract schemas |
+| `schemas/trace-gate.schema.json` | Core and DM contract schemas |
 | `schemas/document-migration.schema.json` | Optional migration contracts, separate from the document lifecycle |
 | `src/trace_gate/validation.py` | Schema, semantic and document-manifest validation |
 | `src/trace_gate/gates.py` | Deterministic Gate evaluation and bound evidence receipts |
-| [Provenance schema](../schemas/provenance.schema.json) and [validator](../scripts/validate_provenance.py) | Optional profile 0.1.0 in package 2.1.0. Checks source locators, context use, citations, and run lineage offline. |
+| [Provenance schema](../schemas/provenance.schema.json) and [validator](../scripts/validate_provenance.py) | Optional profile 0.1.0 introduced in package 2.1.0. Checks source locators, context use, citations, and run lineage offline. |
 | `src/trace_gate/context.py` | Purpose-limited context selection and prompt envelopes |
 | `src/trace_gate/semantic.py` | Optional retrieval-candidate provenance, permission and freshness checks |
 | `src/trace_gate/runtime.py` | Bounded model/tool/verifier loop and checkpoints |
@@ -96,6 +96,6 @@ Keep language counterparts and links synchronized. Translations have separate id
 
 The [public hardening record](status/TRACE-GATE-HARDENING-PUBLIC-20261017.json) and [conformance table](REFERENCE-IMPLEMENTATION.ko.md#9-교정-적합성-연결표--2026-10-17) cover verifier, checkpoint, resumption, evidence binding, context and writer-boundary regressions. These tests are synthetic.
 
-The repository does not supply cryptographic signers, production authentication, a distributed single writer, forced Python-tool cancellation, provider token accounting, embedding generation, or all domain-specific Gate semantics. `scripts/check_quality_shadow_binding.py` loads an adapter module for an isolated synthetic check; module loading is not a security sandbox. Review any adapter before executing it.
+The repository does not supply cryptographic signers, production authentication, a distributed single writer, forced Python-tool cancellation, provider token accounting, embedding generation, or all domain-specific Gate semantics.
 
 Record remaining obligations as evidence and unknowns. Enable a deployment only after its own adapters, trust boundaries, approvals and recovery process are verified.

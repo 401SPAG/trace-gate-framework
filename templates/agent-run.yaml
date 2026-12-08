@@ -1,5 +1,5 @@
-schema_version: "0.1.0"
-subframework_id: TRACE-AH
+schema_version: "0.2.0"
+framework_id: TRACE-GATE
 run_id: RUN.YYYYMMDD.HHMM.SHORT.NAME
 trace_id: TRACE.YYYYMMDD.HHMM.SHORT.NAME
 request_id: REQ.YYYYMMDD.HHMM.SHORT.NAME

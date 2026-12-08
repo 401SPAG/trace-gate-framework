@@ -13,7 +13,7 @@ The [transition record](docs/LICENSING-TRANSITION.ko.md) preserves the 2026-11-1
 | Material | Applicable conditions |
 |---|---|
 | Explanatory documentation and diagrams, including README, CONTRIBUTING, CHANGELOG, `docs/**/*.md`, example READMEs and `templates/HANDOFF.md` | [CC BY-NC-ND 4.0](LICENSE): noncommercial sharing of unadapted material with required attribution/notices; commercial use or sharing adaptations, including translations, requires separate permission unless otherwise authorized |
-| Code in `src/`, `scripts/`, `tests/`, executable examples, schemas, machine-readable YAML/JSON templates and build/CI configuration | [401SPAG Noncommercial Software License 1.1](LICENSE-CODE): noncommercial execution, study, private modification and unmodified redistribution with notices; commercial use and external distribution of modified software require separate permission unless otherwise authorized |
+| Code in `src/`, `drivers/`, `scripts/`, `tests/`, executable examples, schemas, machine-readable YAML/JSON templates and build/CI configuration | [401SPAG Noncommercial Software License 1.1](LICENSE-CODE): noncommercial execution, study, private modification and unmodified redistribution with notices; commercial use and external distribution of modified software require separate permission unless otherwise authorized |
 | Code/configuration snippets explicitly supplied to copy and execute | The software terms, separately from surrounding explanatory prose |
 | Validation facts, file lists, hashes, independently authored inputs/configuration/outputs | No exclusive right is claimed in facts or independent data. Included protected expression retains its applicable terms. Protectable explanatory prose authored by the repository follows the documentation terms |
 | Third-party material, separately licensed material and earlier permissions | The applicable notices and earlier permissions remain effective; this update does not automatically relicense them |
@@ -45,7 +45,7 @@ Preserve the text and covered commit at the time of agreement; later edits do no
 
 ## Distribution metadata
 
-Package 2.0.1 marked the clarification of code license 1.1 and its scope. That change retained the execution logic from 2.0.0 and the Core 1.1.0, DM 0.2.0 and AH 0.1.0 contracts. See the [package metadata](pyproject.toml) for the current package version. A version change does not extinguish previous permissions.
+Package 2.0.1 marked the clarification of code license 1.1 and its scope. That change retained the execution logic from 2.0.0 and the Core 1.1.0 and DM 0.2.0 contracts. See the [package metadata](pyproject.toml) for the current package version. A version change does not extinguish previous permissions.
 
 The package-level expression is `CC-BY-4.0 AND CC-BY-NC-ND-4.0 AND LicenseRef-401SPAG-NC-ND-1.1`. It summarizes material-specific terms; it does not stack every condition onto every file or erase independent earlier grants such as code license 1.0. Actual scope follows notices and the transition record.
 

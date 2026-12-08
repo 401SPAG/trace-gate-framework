@@ -13,7 +13,7 @@ from trace_gate.provenance_adapters import (bounded_neighbors, croissant_package
                                            prov_projection)
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = b"Example table\nEmployment level, thousands\n100\n"
+RAW = b"Example table\nSynthetic shape count\n100\n"
 
 
 @pytest.fixture
@@ -227,27 +227,6 @@ def test_docling_group_below_text_and_sibling_order(bundle):
         docling_projection(d,bundle["entities"][0],parser_version="fixture-only")
 
 
-def test_pilot_on_existing_files_and_exclusive_run(tmp_path):
-    import subprocess,sys
-    state_root=tmp_path/"existing";blobs=state_root/"blobs";blobs.mkdir(parents=True)
-    artifacts=[]
-    for i in range(3):
-        raw=("<html><body><p>"+"Synthetic Korean 한국어 paragraph "*4+"</p></body></html>").encode()
-        h=hashlib.sha256(raw).hexdigest();path=blobs/(h+str(i));path.write_bytes(raw)
-        artifacts.append(dict(source_id="source-"+str(i),location=str(path),media_type="text/html",bytes=len(raw),content_sha256=h,retrieved_at="2026-01-01T00:00:00Z"))
-    state=state_root/"state.json";state.write_text(json.dumps(dict(artifacts=artifacts)))
-    out=tmp_path/"pilot"
-    command=[sys.executable,str(ROOT/"scripts/pilot_provenance.py"),"--state",str(state),"--output",str(out)]
-    p=subprocess.run(command,capture_output=True,text=True)
-    assert p.returncode==0,p.stderr+p.stdout
-    receipt=json.loads(p.stdout)
-    assert receipt["source_count"]==3 and receipt["exact_locator_checks"]==3
-    assert receipt["original_sources_unchanged"] and receipt["model_calls"]==0
-    prior=(out/"receipt.json").read_bytes()
-    assert subprocess.run(command,capture_output=True).returncode!=0
-    assert (out/"receipt.json").read_bytes()==prior
-
-
 def test_offline_cli_and_error_redaction(tmp_path, bundle):
     import subprocess,sys
     p=tmp_path/"input.json"
@@ -259,3 +238,17 @@ def test_offline_cli_and_error_redaction(tmp_path, bundle):
     p.write_text(json.dumps(bundle))
     fail=subprocess.run(command,capture_output=True,text=True)
     assert fail.returncode==2 and "MUST_NOT_ECHO" not in fail.stdout+fail.stderr
+
+
+@pytest.mark.parametrize("citations", [["BLOCK.1"], []])
+def test_citation_removal_preserves_selection(bundle, citations):
+    selected = ["BLOCK.1", "CHUNK.1"]
+    options = dict(candidate_ids=selected, selected_ids=selected, admitted_ids=set(selected),
+                   cutoff="2026-01-01T00:01:00Z", max_bytes=256, query_sha256="c" * 64)
+    original = context_receipt(bundle, cited_ids=selected, **options)
+    updated = context_receipt(bundle, cited_ids=citations, **options)
+    assert original["cited_ids"] == selected
+    assert updated["cited_ids"] == citations
+    assert updated["selected_ids"] == selected
+    assert updated["selected_bytes"] == original["selected_bytes"]
+    assert updated["citations_prove_support"] is False

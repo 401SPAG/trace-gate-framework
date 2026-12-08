@@ -1,26 +1,38 @@
 # Changelog
 
+## Proposed — 3.0.0.dev0
+
+The following Core execution templates require `framework_id: TRACE-GATE` and `schema_version: "0.2.0"`:
+
+- `agent-run.yaml`
+- `tool-definition.yaml`
+- `subagent-task.yaml`
+
+Use these templates for new records. Keep existing records in their original format. Use the validator for the revision that produced each record.
+
+TRACE-DM retains its 0.3.0 request and receipt schemas. The public tests use synthetic inputs. The read-only reference service checks versioned requests, issues authenticated receipts, and verifies the evidence before it returns results. An optional SQLite distribution supports vector and relation projections in one or two stores.
+
 ## Unreleased — Python 3.15 archive compatibility
 
 - Open gzip migration archives in binary read mode. CI now runs the full suite and checks the installed distributions on Python 3.12 and 3.15.
 
 ## Unreleased — Documentation and CI (2026-11-27)
 
-- Updated the bilingual guides with reproducible Gate and runtime examples. [PR #13](https://github.com/401SPAG/trace-gate-framework/pull/13)
+- Updated the bilingual guides with reproducible Gate and runtime examples.
 - Updated checkout to v7.0.1 and setup-python to v7.1.0 for Node.js 24. The workflow tests the Python package on Python 3.12. [PR #14](https://github.com/401SPAG/trace-gate-framework/pull/14)
 - Corrected the Core example to use evaluator 1.1.1 and aligned the TRACE-DM access plan with the receipt template. [PR #15](https://github.com/401SPAG/trace-gate-framework/pull/15)
 - Manifest refreshes now record the running package version. The TRACE-DM migration document's effective date is unconfirmed.
 
-## Unreleased — Optional DM/AH provenance profile 0.1.0 / package 2.1.0
+## Unreleased — Optional DM provenance profile 0.1.0 / package 2.1.0
 
-- Add source locators, relation direction checks, context-use receipts and run lineage as an opt-in schema alongside the existing Core, DM and AH contracts.
+- Add source locators, relation direction checks, context-use receipts and run lineage as an opt-in schema alongside the existing Core and DM contracts.
 - Add offline Docling, PROV, OpenLineage and Croissant adapters, host-bound read grants, cell review checks and optional PostgreSQL projection scripts.
 - Package the canonical contracts, examples and managed documents for installed validators.
 
 ## Unreleased — Bilingual documentation (2026-11-14)
 
 - Added English/Korean entry READMEs, documentation maps and examples, an English implementation guide, and English contribution/licensing reading translations.
-- Clarified Core/DM/AH responsibilities, timeout and resumption limits, canonical context, and independent version markers without changing execution logic or license grants.
+- Clarified Core/DM responsibilities, timeout and resumption limits, canonical context, and independent version markers without changing execution logic or license grants.
 - Registered language counterparts and provenance in TRACE-DM; updated documentation coverage checks. Detailed Korean specifications and historical agreement texts are retained.
 - 국·영문 안내·예제와 영문 사용·기여·라이선스 안내를 추가했다. 개념과 구현의 범위, 타임아웃·재개 조건 및 용어를 맞췄으며 실행 로직·허락 조건은 변경하지 않았다. 상세 국문 규격과 과거 합의 원문을 보존하고 문서 등록·검증을 동기화했다.
 
@@ -34,9 +46,9 @@
 
 - 문서 공개 조건을 CC BY-NC-ND 4.0으로, 신규 코드 허락을 상업적 이용·수정본 외부 배포를 제한하는 별도 소프트웨어 조건으로 정리했다. 공식 기여 제출·검토용 예외와 신규 기여자의 명시적 권리 허락을 함께 제공한다.
 - 기존 CC BY 등으로 유효하게 허락된 권한은 보존한다. 변경 전 커밋·전체 파일 해시와 이전 LICENSE 원문을 보존하고 적용 범위를 [라이선스 안내](LICENSING.md)와 [전환 기록](docs/LICENSING-TRANSITION.ko.md)에 명시했다.
-- README·CONTRIBUTING·관련 문서·TRACE-DM manifest를 동기화했다. Python 패키지를 `2.0.0`으로 구별하고 배포 메타데이터와 라이선스 파일 동봉을 추가했다. 이 버전 변경은 실행 로직이나 Core/DM/AH 계약을 변경하지 않으며, 패키지 레지스트리 게시나 새 릴리스 태그 생성을 뜻하지 않는다.
+- README·CONTRIBUTING·관련 문서·TRACE-DM manifest를 동기화했다. Python 패키지를 `2.0.0`으로 구별하고 배포 메타데이터와 라이선스 파일 동봉을 추가했다. 이 버전 변경은 실행 로직이나 Core/DM 계약을 변경하지 않으며, 패키지 레지스트리 게시나 새 릴리스 태그 생성을 뜻하지 않는다.
 
-## Unreleased — Core/AH/DM boundary hardening (2026-10-17)
+## Unreleased — Core/DM boundary hardening (2026-10-17)
 
 - 리뷰의 6개 취약 동작을 먼저 실패 회귀로 고정한 뒤 교정했다. verifier 필수, checkpoint chain 검증, 실패 시도 예산·절대 deadline·명시 resume·결과 불명 쓰기 차단을 추가했다.
 - evaluator `1.1.1`은 finite/type/schema 검증과 evidence refs 필수를 적용한다. bound evaluator는 외부 신뢰 digest와 run/revision/Gate/facts/freshness를 결합한다. 기존 receipt는 소급 갱신하지 않는다.
@@ -62,8 +74,7 @@
 
 ### Added
 
-- TRACE Agent Harness Subframework `0.1.0`
-- TRACE core, TRACE-DM와 TRACE-AH 통합 JSON Schema
+- TRACE core, TRACE-DM 통합 JSON Schema
 - semantic validator와 fail-closed 네거티브 테스트
 - deterministic Gate evaluator, input digest와 receipt digest
 - TRACE-DM context selector와 provider-neutral Prompt Envelope

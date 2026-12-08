@@ -1,5 +1,5 @@
-schema_version: "0.1.0"
-subframework_id: TRACE-AH
+schema_version: "0.2.0"
+framework_id: TRACE-GATE
 task_id: TASK.YYYYMMDD.HHMM.SHORT.NAME
 parent_run_id: RUN.YYYYMMDD.HHMM.PARENT
 child_trace_id: TRACE.YYYYMMDD.HHMM.CHILD

@@ -4,7 +4,7 @@
 - 변경 전 기준: [`dd69c7711ce987e7f51bd9ea364148a63954ff03`](https://github.com/401SPAG/trace-gate-framework/tree/dd69c7711ce987e7f51bd9ea364148a63954ff03).
 - 적용 시작: 해당 기준 커밋 뒤에서 이 전환 기록과 새 라이선스를 함께 도입하는 변경 커밋. Git 이력으로 식별하며 날짜만으로 기존 자료의 권한을 변경하지 않는다.
 - 이전 원문: [`licenses/CC-BY-4.0.txt`](../licenses/CC-BY-4.0.txt). 기준 커밋의 `LICENSE`와 바이트 단위로 동일하게 보존한다.
-- 기준 파일 목록: [`licensing/transition-2026-11-14.json`](licensing/transition-2026-11-14.json). 변경 전 전체 추적 파일의 Git blob ID, SHA-256, 크기를 기록한다.
+- 기준 파일 목록: [`licensing/transition-2026-11-14-public.json`](licensing/transition-2026-11-14-public.json). 원래 목록에서 현행 공개 범위에 해당하는 파일을 발췌했다. 각 파일의 Git blob ID, SHA-256, 크기를 기록한다.
 - 현재 조건: [적용 범위](../LICENSING.md), [문서 CC BY-NC-ND 4.0](../LICENSE), [코드 조건](../LICENSE-CODE), [기여 허락](../CONTRIBUTING.md).
 
 ## 기존 공개분의 보존
@@ -19,9 +19,9 @@
 
 1. 공식 CC BY-NC-ND 4.0 법률문을 수정 없이 `LICENSE`에 수록한다.
 2. 코드 조건을 별도 파일로 제공하고 공식 기여 목적의 수정·공유 예외를 둔다.
-3. README, CONTRIBUTING 및 Core·DM·AH·Migration 문서의 현행 고지를 일치시킨다.
-4. Python 배포 버전 `2.0.0`과 라이선스 메타데이터를 설정하고 wheel·sdist에 적용 범위와 역사적 근거를 동봉한다. 실행 로직과 Core·DM·AH 계약 버전은 유지한다.
-5. TRACE-DM 문서 manifest의 등록·해시·크기를 갱신하고 템플릿 검증, 전체 회귀 테스트, 배포물 포함 파일을 확인한다. 실제 실행 결과와 게시 커밋은 연구 세션 TRACE-DM 검증 영수증에 기록한다.
+3. README, CONTRIBUTING 및 Core·DM·Migration 문서의 현행 고지를 일치시킨다.
+4. Python 배포 버전 `2.0.0`과 라이선스 메타데이터를 설정하고 wheel·sdist에 적용 범위와 역사적 근거를 동봉한다. 실행 로직과 Core·DM 계약 버전은 유지한다.
+5. TRACE-DM 문서 manifest의 등록·해시·크기를 갱신하고 템플릿 검증, 전체 회귀 테스트, 배포물 포함 파일을 확인한다.
 
 이 기록의 작성만으로 독립 법률 검토·권리 귀속 감사·실제 서비스 운영 검증을 완료했다고 주장하지 않는다.
 

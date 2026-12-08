@@ -1,4 +1,4 @@
-"""Provider-neutral TRACE-AH reference orchestration loop."""
+"""Provider-neutral TRACE Gate reference orchestration loop."""
 
 from __future__ import annotations
 
@@ -269,7 +269,7 @@ class RunKernel:
     @staticmethod
     def _parse_action(action: Any) -> dict[str, Any]:
         if not isinstance(action, dict) or action.get("type") not in {"tool_call", "tool_batch", "answer", "error", "delegate"}:
-            raise ValueError("model output must be a typed TRACE-AH action")
+            raise ValueError("model output must be a typed TRACE Gate action")
         if action["type"] == "tool_call" and not {"tool_id", "arguments"} <= action.keys():
             raise ValueError("tool_call requires tool_id and arguments")
         if action["type"] == "tool_batch":
