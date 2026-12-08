@@ -5,3 +5,5 @@ recursive-include templates *.yaml *.md
 recursive-include docs *.md *.yaml *.json
 recursive-include examples *.py *.json *.yaml *.md
 recursive-include scripts *.py
+include drivers/sqlite/LICENSE-CODE drivers/sqlite/pyproject.toml
+recursive-include drivers/sqlite/src *.py

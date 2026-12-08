@@ -1,5 +1,6 @@
 """Smoke test an installed distribution from outside its source checkout."""
 import json
+import runpy
 from importlib.metadata import distribution
 from pathlib import Path
 import subprocess
@@ -26,6 +27,7 @@ def main():
     subprocess.run(["trace-gate-validate"], check=True)
     subprocess.run(["trace-gate-evaluate", resources / "templates/gate-decision.yaml",
                     resources / "examples/gate-facts.yaml"], check=True)
+    runpy.run_path(str(resources / "examples/document_query.py"), run_name="__main__")
     bundle = json.loads((resources / "examples/provenance-bundle.json").read_text())
     receipt = validate_bundle(bundle)
     assert receipt["status"] == "STRUCTURAL_PASS" and not receipt["access_granted"]

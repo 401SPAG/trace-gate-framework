@@ -230,7 +230,17 @@ A separate test starts with two citations. It keeps one citation in the first ca
 
 Another test omits an optional input. The receipt schema accepts `reduced` when all mandatory checks pass. It rejects `complete` for the same omission. If the mandatory integrity check is missing, it also rejects `reduced`.
 
-The acceptance tests in section 7 remain open. See the [manifest][manifest] and the [license][license].
+Formal adoption under section 7 requires the historical decision evidence for each project and the test results for the selected operating configuration. See the [manifest][manifest] and the [license][license].
+
+### Local reference implementation
+
+Use `trace_gate.dm_query.QueryService.query` for 0.3.0. Put `QueryService.legacy` in front of each pinned 0.2.0 handler. The host must pass the authenticated principal and a consistent current grant and group snapshot. Read the grant from the authority on each call. The approved selector fixes the target IDs, group, vector model and query vector. The source provider owns document revision hashes, readers, deletions and the ordered link ledger. A model identifier includes its version. Link corrections refer to the digest of the previous link record.
+
+The base package needs no projection driver. Run the [base example](../../examples/document_query.py). For the reference vector and relation stores, install the distribution built from `drivers/sqlite`. Use one SQLite path for `unified` or two independent paths for `split`. Call `ProjectionStore.rebuild` with the output of `projected` for the current revision. Repeat the rebuild after a restore. Each query compares the checkpoints and record content with the current authority. Old projections cannot grant access. The driver reads a group projection into memory and is intended for small, bounded groups.
+
+Keep the receipt, detached MAC, result and evidence in the protected audit sink. Use `verified_result` before delivery. `FileAudit` stores each exchange once. Keep the MAC key in one trusted service boundary. Both the issuer and verifier can create a MAC. Remove a revoked issuer from the caller's key map. Return only approved fields to a client. For separate trust domains use an independently approved issuer authentication scheme.
+
+The synthetic installation test uses a minimum recall@5 of 0.95 for int8 ranking against exhaustive cosine ranking. The recovery criterion is zero released stale or revoked items during partial rebuild or restoration. These are reference test criteria. An operator must set the workload, quality target and recovery time for the selected service.
 
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md

@@ -11,7 +11,7 @@ Copyright © 2026 D. JEONG 및 각 기여물의 저작권자. 공식 게시·허
 | 자료 | 적용 조건 |
 |---|---|
 | README, CONTRIBUTING, CHANGELOG, `docs/**/*.md`, `examples/README.md`, `templates/HANDOFF.md` 등 설명 문서와 그 안의 도표 | [CC BY-NC-ND 4.0](LICENSE). 저작자 표시를 유지한 비상업적 원본 공유 허용; 상업적 이용과 번역·각색 등 수정본의 공유는 별도 허락 필요 |
-| `src/`, `scripts/`, `tests/`의 코드, 실행 가능한 예제, `schemas/`, YAML·JSON 형식의 실행 설정·기계 처리 템플릿, 빌드·CI 설정 | [401SPAG Noncommercial Software License 1.1](LICENSE-CODE). 비상업적 실행·연구·내부 수정과 고지를 보존한 원본 재배포 허용; 상업적 이용과 수정본의 외부 배포는 별도 허락 필요 |
+| `src/`, `drivers/`, `scripts/`, `tests/`의 코드, 실행 가능한 예제, `schemas/`, YAML·JSON 형식의 실행 설정·기계 처리 템플릿, 빌드·CI 설정 | [401SPAG Noncommercial Software License 1.1](LICENSE-CODE). 비상업적 실행·연구·내부 수정과 고지를 보존한 원본 재배포 허용; 상업적 이용과 수정본의 외부 배포는 별도 허락 필요 |
 | 문서 안에서 복사하여 실행하도록 제공한 코드·설정 예시 | 주변 설명과 구분하여 위 소프트웨어 조건 적용 |
 | 검증 기록·파일 목록·해시, 독자적으로 작성한 입력값·설정·출력 | 사실이나 독립 작성 데이터에 독점권을 주장하지 않는다. 원 소프트웨어의 보호 대상 표현을 포함하면 해당 부분의 조건은 유지. 저장소가 작성한 기록의 보호 가능한 설명 표현에는 문서 조건 적용 |
 | 제3자 자료·별도 라이선스 표시 자료·과거 허락 대상 | 해당 표시와 기존 허락 우선. 이 변경으로 자동 재허락하지 않음 |
