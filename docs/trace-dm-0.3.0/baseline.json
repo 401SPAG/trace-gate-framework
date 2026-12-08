@@ -234,6 +234,40 @@
         "archived_timestamp_parameters": 4
       },
       "scope": "Historical registration, readback and change records reproduced one final calendar receipt. Three revisions count as one of the 170 records. The PDF registration replay used the original files and four archived timestamps. Six other records still match their Git patches only for authoring. Their terminal records or historical confirmation provide separate evidence. Original failures remain in the baseline."
+    },
+    {
+      "evidence_revision": "REV.20261208.9",
+      "records": 170,
+      "prior_authoring_matches": 164,
+      "additional_authoring_matches": 0,
+      "cumulative_authoring_matches": 164,
+      "git_commit_patch_only": 6,
+      "archive_comparison_only": 0,
+      "additional_verified_input_digests": 1,
+      "unavailable_distinct_reference_digests": 12,
+      "reference_checks": {
+        "complete": 130,
+        "partial": 11,
+        "no_digest": 29
+      },
+      "private_manifest_sha256": "8fe6bee23e3e1489e1ee7933849c1e8d0ff7ad735ac90a3a2b181dd3506103f9",
+      "parent_private_manifest_sha256": "1f622f66e17d10b12631fcac76ec87e20077dc9e2f4acadb8c5ea4cdf777ab85",
+      "receipt_117": {
+        "historical_status": "PASS_WITH_PENDING_SEND_CONTROL",
+        "matched_reference_digests": 3,
+        "historical_authoring_edits_replayed": 3,
+        "receipt_byte_equal": true,
+        "pdf_pages_compared_text_and_pixels": 30,
+        "render_dpi": 144,
+        "external_send_authorized": false
+      },
+      "dropbox_input_search": {
+        "remaining_digests_examined": 12,
+        "additional_matches_among_these": 0,
+        "same_size_different_digest": 1,
+        "historical_pdf_reader_warnings_retained": true
+      },
+      "scope": "Receipt 117 already counted as an authoring match. The recovered editable file completes its input checks. The original visual sign-off and synchronization are historical evidence. The search covered the recorded paths, available versions and identifiers. An empty search result does not establish deletion."
     }
   ]
 }

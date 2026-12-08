@@ -238,6 +238,8 @@ JNB 9~18차의 판정 기록 열 개가 모두 보존 원본과 바이트 단위
 
 이번 시험에서는 판정 기록 2건을 더 재현했다. 당시 일정 등록·조회 응답과 변경 이력으로 한 판정 기록의 세 개정본을 복원했다. 별도 시험에서는 원본 PDF 3개와 보존된 시각 4개를 사용했다. 등록 후 PDF 3개와 판정 기록 모두 보존 원본과 바이트 단위로 일치했다. 이로써 170건 중 164건을 재현했다. 6건은 작성 과정에 대해 Git 패치를 적용한 결과까지만 일치했다. 앞서 미확인 상태였던 입력 해시 26개 중 13개가 일치했고 13개가 남았다. 증거별 집계는 [기준선](baseline.json)에 기록했다.
 
+117번은 당시 세 번의 기록 편집을 재실행해 같은 판정 기록을 얻었다. 확보한 흑백 편집본까지 입력 3개의 해시가 모두 일치했다. 제출 PDF 30쪽의 텍스트와 144 dpi 렌더링 결과는 원본 PDF와 일치했다. 당시 문서관리번호와 발신 승인은 보류 상태였다. 기존 164건에 이미 포함된 기록이며, 이번 검증으로 참조 입력을 모두 확인한 기록은 130건이 되었다. 나머지 입력 12개의 Dropbox 조회에서 새 해시 일치는 없었다. KPI 이전 버전은 크기가 같고 해시는 달랐다.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md

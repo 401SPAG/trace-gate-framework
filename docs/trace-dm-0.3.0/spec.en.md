@@ -238,6 +238,8 @@ The next JNB trial reproduced 14 more receipt files, for a total of 162 of 170. 
 
 A later trial reproduced two more receipts. Historical calendar responses and changes reproduced three revisions of one receipt. A separate trial used the original three PDFs and four archived timestamps. All three registered PDFs and the receipt matched their archived bytes. The total is 164 of 170 receipts. Six receipts still have only a Git patch match for their authoring process. Of the 26 input digests open at the start of this trial, 13 now match and 13 remain open. See the [baseline](baseline.json) for the evidence counts.
 
+Three historical edits reproduced receipt 117. All three input hashes matched, including the recovered print document. Text and rendered pixels matched the source PDF on all 30 pages at 144 dpi. The document number and approval to send were pending. Receipt 117 was already one of the 164 authoring matches. The number of records with all referenced hashes verified increased to 130. The Dropbox search for the other 12 inputs yielded no further hash matches. One earlier KPI file matched the size but had a different hash.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md
