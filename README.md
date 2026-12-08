@@ -84,7 +84,7 @@ Both documentation maps link to the full Core, DM, and migration specifications 
 | TRACE-DM | `0.2.0` |
 | TRACE-DM migration (optional) | `0.1.0` |
 
-The [proposed TRACE-DM 0.3.0 specification](docs/trace-dm-0.3.0/spec.en.md) is open for review. The [changelog](CHANGELOG.md) lists the three Core templates that changed. Use the original validator for existing records.
+The [TRACE-DM 0.3.0 reference specification](docs/trace-dm-0.3.0/spec.en.md) defines five configurations. Section 9 records the scope of the adoption decision. The [changelog](CHANGELOG.md) lists the three Core templates that changed. Use the original validator for existing records.
 
 Package 2.0.x changed the licensing terms and kept the execution logic from 1.2.0. Version 1.2.0 changed the adapter requirements. Before migration, keep the original receipts and checkpoints. Read the [implementation guide](docs/REFERENCE-IMPLEMENTATION.en.md).
 

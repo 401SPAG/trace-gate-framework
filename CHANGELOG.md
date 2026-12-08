@@ -10,7 +10,7 @@ The following Core execution templates require `framework_id: TRACE-GATE` and `s
 
 Use these templates for new records. Keep existing records in their original format. Use the validator for the revision that produced each record.
 
-TRACE-DM retains its proposed 0.3.0 request and receipt schemas. The public tests use synthetic inputs. The read-only reference service checks versioned requests, issues authenticated receipts, and verifies the evidence before it returns results. An optional SQLite distribution supports vector and relation projections in one or two stores.
+TRACE-DM retains its 0.3.0 request and receipt schemas. The public tests use synthetic inputs. The read-only reference service checks versioned requests, issues authenticated receipts, and verifies the evidence before it returns results. An optional SQLite distribution supports vector and relation projections in one or two stores.
 
 ## Unreleased — Python 3.15 archive compatibility
 

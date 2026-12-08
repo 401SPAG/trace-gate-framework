@@ -1,16 +1,16 @@
-# TRACE-DM 0.3.0 proposed specification
+# TRACE-DM 0.3.0 reference specification
 
-Review only · Based on draft 4 · No runtime changes
+Local reference implementation · Based on draft 4
 
 ## 1 Scope
 
-This draft shows five TRACE-DM configurations. Each configuration includes document control. Each document group can use vector search, relation search, or the two functions together.
+This specification defines five TRACE-DM configurations. Each configuration includes document control. Each document group can use vector search, relation search, or the two functions together.
 
-Use [TRACE-DM 0.2.0][dm] for all requirements that this draft does not change. Use TRACE Core 1.1.0 for approval. A satisfactory check gives no approval for publication, deployment, external transfer, or operational writes.
+Use [TRACE-DM 0.2.0][dm] for all requirements that this specification does not change. Use TRACE Core 1.1.0 for approval. A satisfactory check gives no approval for publication, deployment, external transfer, or operational writes.
 
-Sections 2 to 7 give the requirements of this draft. In these sections, instructions and “must” show mandatory requirements after adoption. “Can” shows a capability or an option. The author recommends the trial sequence in section 8.
+Sections 2 to 7 give the requirements of this specification. In these sections, instructions and “must” show mandatory requirements after adoption. “Can” shows a capability or an option. The author recommends the trial sequence in section 8.
 
-| Sections in 0.2.0 | Change in this draft |
+| Sections in 0.2.0 | Change in this specification |
 |---|---|
 | 1–8 and 14–19 | Use access and recovery controls for indexes. |
 | 9 and 23 | Add relation search with two or more links. |
@@ -58,7 +58,7 @@ If the validator cannot use the specified version, issue a rejection receipt und
 
 Do the applicable checks from G00 to G12. For vector search, do G13 and G14. Before the search, examine the access rights. Immediately before you send the result, examine the access rights again.
 
-| Check in this draft | Time | Items for the check |
+| Check in this specification | Time | Items for the check |
 |---|---|---|
 | TRACE.DM.G15.CAPABILITY | Before each 0.3.0 request | Request, policy, and validator versions. Group, configuration, mandatory functions, and conditions for a reduced result. |
 | TRACE.DM.G16.RELATIONS | During relation search | Access rights for each item in the path, evidence, relation status, revisions, and search limits. |
@@ -109,7 +109,7 @@ query:
 
 ## 4 Result and decision receipt
 
-A receipt in this draft is a record of the checks and the decision. **Validator** — Record the request ID and hash. Record the revisions and hashes of the policy and configuration. Identify the validator, the time of the check, the source revisions, and the index versions.
+A receipt in this specification is a record of the checks and the decision. **Validator** — Record the request ID and hash. Record the revisions and hashes of the policy and configuration. Identify the validator, the time of the check, the source revisions, and the index versions.
 
 Record the mandatory checks. Record the result of each check. For each check without a result, record the cause. Record the result hash. Identify the evidence and the rule for the decision. Show how you used the rule and the evidence to make the decision.
 
@@ -220,7 +220,7 @@ If access rights increase or an ID or revision is missing, stop migration. If a 
 
 Test isolated copies. Compare base and relations first. Then test all five configurations with permitted records. Keep existing services and disabled features unchanged.
 
-After the synthetic trials, review the document access policy. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This draft gives no decision about the database, package version, or transfer date.
+After the synthetic trials, review the document access policy. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This specification gives no decision about the database, package version, or transfer date.
 
 ## 9 Evidence and status
 
@@ -230,7 +230,7 @@ A separate test starts with two citations. It keeps one citation in the first ca
 
 Another test omits an optional input. The receipt schema accepts `reduced` when all mandatory checks pass. It rejects `complete` for the same omission. If the mandatory integrity check is missing, it also rejects `reduced`.
 
-Formal adoption under section 7 requires the historical decision evidence for each project and the test results for the selected operating configuration. See the [manifest][manifest] and the [license][license].
+For the local reference implementation, the adoption decision uses the available historical comparisons and the tests for all five configurations. The owner excluded comparisons whose original operating evidence could not be recovered. Record these comparisons as excluded. Omit them from both the number of tests evaluated and the number passed. Retain earlier decisions and failure records. This exclusion applies only to this adoption decision. See the [manifest][manifest] and the [license][license].
 
 ### Local reference implementation
 
