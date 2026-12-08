@@ -826,16 +826,14 @@ raw prompt/response를 공통 로그에 복제하지 않는다. 정확한 재실
 4. 고정 질의·사람 검토 정답으로 exact/구조 확장/semantic 검색을 비교한다.
 5. 라이선스·라벨·split이 검증된 데이터셋만 내보내며 승인된 관측 환경에만 이벤트를 연결한다.
 
-합성 테스트는 구조 계약, 기존 원문 pilot은 원문 위치·계보를 검증한다. 두 결과 모두 RAG 품질,
+합성 테스트는 구조 계약과 합성 원문의 위치·계보를 검증한다. 이 결과는 RAG 품질,
 PDF/OCR 무손실, DB 운영, 접근 정책 집행 전체, production 승격의 증거가 아니다.
 PostgreSQL 선택 DDL은 `schemas/provenance-postgresql.sql`로 제공하되 운영 DB에 자동 적용하지 않는다.
 오류 시 새 sidecar만 비활성화하고 기존 정본·exact retrieval·실패 기록을 유지한다.
 
 오프라인 구조 확인: `python scripts/validate_provenance.py examples/provenance-bundle.json`.
 `--trusted-reviews`는 호스트가 이미 인증한 exact binding만 받을 수 있으며 CLI 자체에는 서명
-검증·승인 발급 기능이 없다. `pilot_provenance.py`와 `pilot_docling_html.py`는 기존 저장소의
-불변 blob만 읽고 새로운 독립 출력 경로에 결과를 저장한다. 후자는 HTML 전용이고 원격 fetch·
-렌더링·이미지 fetch를 끈다. 단순 문구 보존율은 파싱 정확도 또는 의미 정확도 점수가 아니다.
+검증·승인 발급 기능이 없다.
 
 교환 검증 기준은 OpenLineage 2-0-2 공식 JSON Schema와 Croissant 1.0 descriptor의
 `mlcroissant` 실제 record 읽기다. JSONL 열은 `extract.column`으로 지정한다. 선택적 출판

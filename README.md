@@ -18,27 +18,24 @@ The specifications propose an architecture for governing software delivery. The 
 | **C — Confirm** | Establish facts through evidence | What was observed, and what remains unknown? |
 | **E — Elevate** | Grant further operating authority through a Gate | When may the next stage be authorized? |
 
-A **Gate** is an evidence-based decision point, not an acronym. A passing evaluation alone does not grant execution or promotion authority. The five TRACE principles here are distinct from other projects named TRACE.
+A **Gate** is an evidence-based decision point, not an acronym. A passing evaluation alone does not grant execution or promotion authority.
 
-The optional [DM/AH provenance profile](docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md#23-선택적-근거-위치실행-계보-프로필-010) binds source locations, selected context, citations and execution records. To check the bundled example offline from the checkout, run `python scripts/validate_provenance.py examples/provenance-bundle.json`.
+The optional [TRACE-DM provenance profile](docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md#23-선택적-근거-위치실행-계보-프로필-010) binds source locations, selected context, citations and execution records. To check the bundled example offline from the checkout, run `python scripts/validate_provenance.py examples/provenance-bundle.json`.
 
-## Three responsibilities
+## Framework and subframework
 
 | Area | Responsibility |
 |---|---|
 | **TRACE Core** | Requests, boundaries, approvals, evidence, and decisions about further authority |
 | **TRACE-DM — Document Management** | Canonical documents, revisions, lineage, integrity, freshness, and purpose-limited context |
-| **TRACE-AH — Agent Harness** | Mediated model/tool execution, observations, verification, checkpoints, and verified resumption |
 
 ```mermaid
 flowchart LR
-    CORE["TRACE Core<br/>Authority and evidence"] -->|Authorized scope| AH["TRACE-AH<br/>Agent Harness"]
-    CORE -->|Document governance| DM["TRACE-DM<br/>Document Management"]
-    DM -->|Verified context| AH
-    AH -->|Execution evidence| CORE
+    CORE["TRACE Gate"] -->|Document scope| DM["TRACE-DM"]
+    DM -->|Verified evidence| CORE
 ```
 
-Core, DM, and AH can run in one deployment. When a search result or summary informs a decision, trace it back to the canonical revision. Semantic retrieval, multi-agent coordination, and TRACE-DM-MIGRATION are optional.
+When a search result or summary informs a decision, trace it back to the canonical revision. Semantic retrieval, multi-agent coordination, and TRACE-DM-MIGRATION are optional.
 
 ## Conditions to preserve
 
@@ -66,7 +63,7 @@ python3.12 -m venv .venv
 
 The examples run locally with synthetic inputs. You can follow a Gate decision and an agent run without a production model, cloud credentials, a remote write, or an approval service. [Example guide](examples/README.md)
 
-Begin with `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, and `gate-decision.yaml` in [`templates/`](templates/). Add document access/read/manifest contracts for TRACE-DM, and `agent-run.yaml` plus `tool-definition.yaml` for TRACE-AH. Use `templates/HANDOFF.md` for session continuity. The [documentation map](docs/README.md) links the optional contracts and detailed specifications.
+Begin with `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, and `gate-decision.yaml` in [`templates/`](templates/). Add document access/read/manifest contracts for TRACE-DM. Use `templates/HANDOFF.md` for session continuity. The [documentation map](docs/README.md) links the optional contracts and detailed specifications.
 
 ## Documentation and versions
 
@@ -78,9 +75,9 @@ Begin with `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, and 
 | Contributions | [Guide and terms translation](CONTRIBUTING.en.md) | [기여 절차·합의 원문](CONTRIBUTING.md) |
 | Licensing | [Scope guide](LICENSING.en.md) | [적용 범위](LICENSING.md) |
 
-Both documentation maps link to the full Core, DM, AH, and migration specifications in Korean. For past changes, see the [changelog](CHANGELOG.md). For the revision and hash of a particular document, see the [TRACE-DM document manifest](docs/managed-document-manifest.yaml).
+Both documentation maps link to the full Core, DM, and migration specifications in Korean. For past changes, see the [changelog](CHANGELOG.md). For the revision and hash of a particular document, see the [TRACE-DM document manifest](docs/managed-document-manifest.yaml).
 
-Repository version markers are independent: Python package **2.1.0**, Core **1.1.0**, DM **0.2.0**, AH **0.1.0**, optional DM-MIGRATION **0.1.0**. These are not an announcement of a package-registry release. Package 2.0.x records licensing changes without changing the 1.2.0 execution logic. The earlier 1.2.0 hardening introduced breaking adapter requirements; preserve historical receipts/checkpoints and consult the implementation guide before migration.
+Repository version markers are independent: Python package **3.0.0.dev0**, Core **1.1.0**, DM **0.2.0**, optional DM-MIGRATION **0.1.0**. These are not an announcement of a package-registry release. Package 2.0.x records licensing changes without changing the 1.2.0 execution logic. The earlier 1.2.0 hardening introduced breaking adapter requirements; preserve historical receipts/checkpoints and consult the implementation guide before migration.
 
 ## License and contributions
 

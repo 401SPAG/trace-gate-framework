@@ -30,7 +30,7 @@ python3.12 -m venv .venv
 
 | 경로 | 역할 |
 |---|---|
-| `schemas/trace-gate.schema.json` | core, TRACE-DM, TRACE-AH 계약 schema |
+| `schemas/trace-gate.schema.json` | Core와 TRACE-DM 계약 schema |
 | `schemas/document-migration.schema.json` | 기존 lifecycle과 분리된 선택적 TRACE-DM-MIGRATION 0.1.0 계약 |
 | `src/trace_gate/migration.py` | scoped plan, 단계·수신/활성화 분리, evidence/cutover digest, 재개·보상 semantic |
 | `src/trace_gate/migration_archive.py` | strict USTAR/gzip digest·파일 검증 및 새 private staging 안전 해제 |
@@ -40,7 +40,7 @@ python3.12 -m venv .venv
 | `src/trace_gate/migration_io.py` | 공통 no-follow/exclusive I/O·private claim·local stage lock·directory digest |
 | `src/trace_gate/validation.py` | 중복 key, JSON Schema와 semantic validator |
 | `src/trace_gate/gates.py` | 결정적 Gate evaluator와 receipt digest |
-| [근거·계보 스키마](../schemas/provenance.schema.json)와 [검증기](../scripts/validate_provenance.py) | 패키지 2.1.0의 선택적 프로필 0.1.0. 원문 위치, 사용 문맥, 인용과 실행 계보를 오프라인에서 검사한다. |
+| [근거·계보 스키마](../schemas/provenance.schema.json)와 [검증기](../scripts/validate_provenance.py) | 패키지 2.1.0에서 도입된 선택적 프로필 0.1.0. 원문 위치, 사용 문맥, 인용과 실행 계보를 오프라인에서 검사한다. |
 | `src/trace_gate/context.py` | 목적 기반 context selection과 prompt envelope |
 | `src/trace_gate/semantic.py` | 선택 그룹 semantic candidate의 provenance·권한·freshness 검증 |
 | `docs/managed-document-manifest.yaml` | 모든 Markdown의 공통 metadata partition manifest |
@@ -165,7 +165,7 @@ Validator는 repository에서 Markdown을 직접 발견해 manifest coverage와 
 | TG-H05 대상·내용 제한 | context.select_context/assemble_prompt | test_deprecated_context_profile_rejected, test_context_explicit_targets_and_count, test_context_rejects_unverified_content | 인증·Manifest/lineage·정제 adapter |
 | TG-H06 writer 영역 충돌 | multi_agent.AgentCoordinator | test_nested_writer_roots_rejected, test_writer_alias_is_same_resource, test_expired_writer_cannot_complete | cross-host identity·fencing·취소 ACK |
 
-모든 테스트는 합성 자료다. `scripts/check_quality_shadow_binding.py`는 검토한 로컬 품질 adapter의 hash를 고정한 뒤 VALIDATED/실패/안정화 대기/HTTP200-only 결과를 새 Gate에 넣는 격리 시험이다. adapter는 `classify_event(event)`가 quality·replace_last_good·automatic_retry·canonical_promotion을 반환하는 계약을 따른다. 모듈 실행은 sandbox가 아니므로 신뢰된 코드만 사용하며 source API·DB·웹·모델 호출과 운영 연결이 없는지 먼저 검토해야 한다. synthetic trusted 목록은 fixture일 뿐 실제 인증 구축이 아니다. 운영 적용은 위 잔여 조건을 갖춘 opt-in adapter를 별도 검토·승인 후 활성화한다.
+공개 적합성 시험은 합성 자료로 입력 무결성, 증거 누락과 판정 결과를 검증한다.
 
 ## 10. 선택적 범위별 이전
 

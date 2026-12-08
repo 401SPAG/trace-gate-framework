@@ -2,7 +2,7 @@
 
 [English](README.md) | **한국어** · [저장소 소개](../README.ko.md)
 
-Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서 접근이나 중단된 실행의 재개를 허용하기 전에 어댑터가 확인할 조건은 아래 DM·AH 규격에서 찾을 수 있습니다. 상세 규격은 국문으로 제공하며 영문 사용 가이드는 설치, 어댑터, 참조 구현의 한계를 다룹니다.
+Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서 접근이나 중단된 실행의 재개를 허용하기 전에 어댑터가 확인할 조건은 아래 Core·DM 규격에서 찾을 수 있습니다. 상세 규격은 국문으로 제공하며 영문 사용 가이드는 설치, 어댑터, 참조 구현의 한계를 다룹니다.
 
 ## 목적별 읽기
 
@@ -10,7 +10,6 @@ Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서
 |---|---|---|
 | 프레임워크 이해 | [Core 규격](TRACE-GATE-FRAMEWORK.ko.md) | 국문; Core 전체 계약 |
 | 문서·컨텍스트 관리 | [TRACE-DM](subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md) | 국문; 정본 개정·접근·파생 표현·선택적 검색 |
-| 에이전트 실행 중재 | [TRACE-AH](subframeworks/TRACE-AGENT-HARNESS.ko.md) | 국문; 모델·도구·검증기·체크포인트·제한된 하위 에이전트 |
 | 범위별 이전 계획 | [TRACE-DM-MIGRATION](subframeworks/TRACE-DM-MIGRATION.ko.md) | 국문; 선택적 이전·참조·복구·전환 |
 | 참조 구현 실행 | [국문 상세 가이드](REFERENCE-IMPLEMENTATION.ko.md) / [영문 사용 가이드](REFERENCE-IMPLEMENTATION.en.md) | 설치·adapter·한계·적합성 근거 |
 | 결정적 예제 실행 | [한국어](../examples/README.ko.md) / [English](../examples/README.md) | 합성 로컬 입력 |
@@ -21,10 +20,9 @@ Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서
 
 | 용어 | 이 프로젝트에서의 의미 |
 |---|---|
-| TRACE | Trace, Restrict, Assemble, Confirm, Elevate의 다섯 원칙; 같은 이름의 별도 런타임 프레임워크와 구별 |
+| TRACE | Trace, Restrict, Assemble, Confirm, Elevate의 다섯 원칙 |
 | Gate | 증거 기반 의사결정 지점; 판정 결과 자체가 운영 권한은 아님 |
 | DM | Document Management, 문서 관리 |
-| AH | Agent Harness, 에이전트 하네스 |
 | 정본 문서(Canonical document) | 특정 주제의 기준으로 지정된 원본 |
 | 파생 표현(Projection) | 요약·검색 인덱스 등 원본에서 유래한 표현; 원본을 대체하지 않음 |
 | Receipt | 결정·관측을 관련 입력과 범위에 연결하는 기록 |
@@ -37,7 +35,7 @@ Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서
 - **Core:** [`request-receipt.yaml`](../templates/request-receipt.yaml), [`ticket.yaml`](../templates/ticket.yaml), [`evidence-manifest.yaml`](../templates/evidence-manifest.yaml), [`gate-decision.yaml`](../templates/gate-decision.yaml).
 - **DM 접근·컨텍스트:** [`document-access-intent.yaml`](../templates/document-access-intent.yaml), [`document-read-profile.yaml`](../templates/document-read-profile.yaml), [`document-manifest.yaml`](../templates/document-manifest.yaml), [`document-gate-receipt.yaml`](../templates/document-gate-receipt.yaml).
 - **선택적 의미 기반 검색:** [`document-embedding-profile.yaml`](../templates/document-embedding-profile.yaml), [`document-embedding-manifest.yaml`](../templates/document-embedding-manifest.yaml). 별도 벡터 그래프는 필수가 아닙니다.
-- **AH 실행:** [`agent-run.yaml`](../templates/agent-run.yaml), [`tool-definition.yaml`](../templates/tool-definition.yaml), 선택적 [`subagent-task.yaml`](../templates/subagent-task.yaml).
+- **Core 실행:** [`agent-run.yaml`](../templates/agent-run.yaml), [`tool-definition.yaml`](../templates/tool-definition.yaml), 선택적 [`subagent-task.yaml`](../templates/subagent-task.yaml).
 - **연속성:** [`HANDOFF.md`](../templates/HANDOFF.md).
 - **선택적 이전:** [`templates/`](../templates/)의 `document-migration-*`, `document-relocation-map.yaml`, `document-cutover-receipt.yaml`. 이전 규격에 따라 데이터 수신, 양측 전환, 업무 재개 허락을 구별합니다.
 
@@ -47,4 +45,4 @@ Gate를 로컬에서 실행하려면 예제 안내부터 읽으십시오. 문서
 
 [10월 17일 교정 기록](status/TRACE-GATE-HARDENING-PUBLIC-20261017.json)에는 참조 패키지 1.2.0의 테스트 422건이 통과한 결과가 있습니다. [적합성 연결표](REFERENCE-IMPLEMENTATION.ko.md#9-교정-적합성-연결표--2026-10-17)에는 각 운영 환경에서 갖춰야 할 통제가 정리돼 있습니다. 호환성 변경은 [변경 이력](../CHANGELOG.md)을 확인하고 문서를 개정할 때는 과거 영수증과 합의를 보존하십시오.
 
-[라이선스 전환](LICENSING-TRANSITION.ko.md)과 [1.1 명확화 검토](LICENSING-REVIEW-1.1.ko.md)는 보존하는 국문 이력입니다. 현행 법률 원문은 라이선스 안내에서 연결합니다.
+[라이선스 전환](LICENSING-TRANSITION.ko.md)과 [1.1 명확화 검토](LICENSING-REVIEW-1.1.ko.md)는 국문 이력 안내이며 현행 목록은 공개 경로를 다룹니다. 현행 법률 원문은 라이선스 안내에서 연결합니다.

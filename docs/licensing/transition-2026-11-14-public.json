@@ -1,5 +1,5 @@
 {
-  "record_id": "TRACE-GATE.LICENSING-TRANSITION.20261114",
+  "record_id": "TRACE-GATE.LICENSING-TRANSITION.20261114-PUBLIC-SCOPE",
   "repository": "401SPAG/trace-gate-framework",
   "baseline_commit": "dd69c7711ce987e7f51bd9ea364148a63954ff03",
   "baseline_tree": "182d062209f90c8795194cadfafc0c0b03c61b9f",
@@ -8,7 +8,7 @@
     "preserved_as": "licenses/CC-BY-4.0.txt",
     "sha256": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f"
   },
-  "scope": "Historical content inventory, not a per-file copyright ownership or licensing determination. Prior valid permissions survive for the relevant content.",
+  "scope": "Public-path extract of the historical inventory. The original identifies the baseline tree. Prior valid permissions survive for all material covered by those grants.",
   "current_scope_document": "LICENSING.md",
   "subjects": [
     {
@@ -72,12 +72,6 @@
       "size_bytes": 1846
     },
     {
-      "path": "docs/subframeworks/TRACE-AGENT-HARNESS.ko.md",
-      "git_blob": "6883bcc54bfdf0e0eb56fabaf24662a0bc3290b5",
-      "sha256": "3f211844d2172d7c0dca9e32341d7ac7607331a7e06073305a20121e9ce85730",
-      "size_bytes": 13063
-    },
-    {
       "path": "docs/subframeworks/TRACE-DM-MIGRATION.ko.md",
       "git_blob": "c62045e5fc06794ae914c89636429dc714a2ce04",
       "sha256": "986cad2bf8b7aa47513f539dc49b347db1b98912754742273292e3b9b416d435",
@@ -130,12 +124,6 @@
       "git_blob": "36e6d33085d75478078bb5f672a661c34cde5fc8",
       "sha256": "3da822cf33f9adf4fce749573839257ce1a3202a2e45df1945c1f6839634a219",
       "size_bytes": 23144
-    },
-    {
-      "path": "scripts/check_quality_shadow_binding.py",
-      "git_blob": "b6385c2f00e9ba83b03de0a957fcb66e567b8ba8",
-      "sha256": "a8fda5f8ca5cfa51068072ed7d6c9bb80a1c8cffa5e429fcceb396006a5444c2",
-      "size_bytes": 3757
     },
     {
       "path": "scripts/evaluate_gate.py",
@@ -462,12 +450,6 @@
       "size_bytes": 2416
     },
     {
-      "path": "tests/test_quality_shadow_binding.py",
-      "git_blob": "31eea1ed1cff968113c222d3a3d46a56a1e6832e",
-      "sha256": "5c31b9ccc688a13addfcea5fe0819cb7d9e00457feab0a35de58b83e8284ac5a",
-      "size_bytes": 1527
-    },
-    {
       "path": "tests/test_runtime.py",
       "git_blob": "397b91ea96fd0e97dc3bfbaae1b62dcf6540518f",
       "sha256": "04abfb55f6d1b7919fd230459f7df8e562cb36a4ab5d550d6fdd34184db1beab",
@@ -485,5 +467,6 @@
       "sha256": "c8f3eb528741501694ee8af7a233974ee2743bf9c6b2d36976dd67a54db34de1",
       "size_bytes": 1967
     }
-  ]
+  ],
+  "derived_from": "TRACE-GATE.LICENSING-TRANSITION.20261114"
 }

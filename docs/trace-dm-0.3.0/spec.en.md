@@ -220,29 +220,11 @@ If access rights increase or an ID or revision is missing, stop migration. If a 
 
 Test isolated copies. Compare base and relations first. Then test all five configurations with permitted records. Keep existing services and disabled features unchanged.
 
-After the project trials, examine the global instructions. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This draft gives no decision about the database, package version, or transfer date.
+After the synthetic trials, review the document access policy. Before adoption, select the check IDs, schemas, issuer authentication method, search limits, quality thresholds, and recovery targets. This draft gives no decision about the database, package version, or transfer date.
 
 ## 9 Evidence and status
 
-The previous specification has Git file ID `6f93e58`. At commit `eb25e7f`, the Git file ID is `49ca2a7`. The two files show version 0.2.0.
-
-In the trial for draft 1, the example in the test had no `purpose` field. Thus, the 0.2.0 validator stopped with `KeyError`. It gave no rejection receipt for the version. Section 3.1 gives the procedure for validator selection.
-
-The [baseline](baseline.json) identifies both revisions, draft 4 and seven recomputed decision digests. Two other fixtures raise expected exceptions. These digests come from replay, not historical receipts. Section 7 remains open. See the [manifest][manifest] and [license][license].
-
-In JNB rounds 9 to 18, all ten receipt files matched the archived bytes. Each retained the decision `warn`. Round 12 used the full historical generator. The other nine used the historical receipt expressions.
-
-For the separate 170 records, each archive file matched its Git blob. Historical receipt expressions reproduced 46 files. The edits that originally wrote the records reproduced 102 more. Of the remaining 22 files, seven also matched after replay of a Git commit patch. For the other 15, only the archived bytes were confirmed. The baseline records reference checks separately. An output match does not verify the complete historical decision process.
-
-The next JNB trial reproduced 14 more receipt files, for a total of 162 of 170. Of the eight remaining files, seven matched a replayed Git commit patch. One matched only the archived Git blob. Three market report generators reproduced receipt bytes from verified input files. Two dashboard checks also ran against historical HTML and model data. Five additional input digests matched. There are 26 missing input digests across 23 records. See the follow-up entry in the [baseline](baseline.json).
-
-A later trial reproduced two more receipts. Historical calendar responses and changes reproduced three revisions of one receipt. A separate trial used the original three PDFs and four archived timestamps. All three registered PDFs and the receipt matched their archived bytes. The total is 164 of 170 receipts. Six receipts still have only a Git patch match for their authoring process. Of the 26 input digests open at the start of this trial, 13 now match and 13 remain open. See the [baseline](baseline.json) for the evidence counts.
-
-Three historical edits reproduced receipt 117. All three input hashes matched, including the recovered print document. Text and rendered pixels matched the source PDF on all 30 pages at 144 dpi. The document number and approval to send were pending. Receipt 117 was already one of the 164 authoring matches. The number of records with all referenced hashes verified increased to 130. The Dropbox search for the other 12 inputs yielded no further hash matches. One earlier KPI file matched the size but had a different hash.
-
-Eight archived edits reproduced the six remaining receipt files. All 170 receipt files now match their originals byte for byte. Four related input packets and the reconstructed request for receipt 35 matched their recorded hashes. The input packet for receipt 35 is still missing. All referenced hashes are now verified for 134 receipts. The replay preserved four failures, the legal review condition for receipt 35, and the user confirmation for receipt 40. The test did not call the cloud model.
-
-At the user’s request, the JNB input review excludes the seven originals listed in revision 10. These inputs occur in receipts 35, 49, 55, 91, 92, 93 and 94. No original on this list requires collection. Their hashes remain unverified. The exclusion applies only to this input review. The 170 reproduced receipts retain their historical decisions.
+The [baseline](baseline.json) identifies two revisions of the 0.2.0 specification in this repository. It records the decisions and result hashes from synthetic retrieval tests. The synthetic tests also cover omitted citations and missing evidence. The acceptance tests in section 7 remain open. See the [manifest][manifest] and [license][license].
 
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md

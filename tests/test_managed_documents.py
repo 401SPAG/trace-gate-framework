@@ -17,7 +17,7 @@ from trace_gate.validation import (
 
 def test_all_repository_markdown_is_registered_and_current() -> None:
     paths = validate_managed_documents()
-    assert len(paths) == 22
+    assert len(paths) == 21
     assert {path.as_posix() for path in paths} == {
         "docs/trace-dm-0.3.0/spec.en.md",
         "docs/trace-dm-0.3.0/spec.ko.md",
@@ -36,7 +36,6 @@ def test_all_repository_markdown_is_registered_and_current() -> None:
         "docs/LICENSING-REVIEW-1.1.ko.md",
         "docs/REFERENCE-IMPLEMENTATION.ko.md",
         "docs/TRACE-GATE-FRAMEWORK.ko.md",
-        "docs/subframeworks/TRACE-AGENT-HARNESS.ko.md",
         "docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md",
         "docs/subframeworks/TRACE-DM-MIGRATION.ko.md",
         "examples/README.md",

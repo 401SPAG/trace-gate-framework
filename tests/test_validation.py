@@ -46,3 +46,14 @@ def test_graph_configuration_is_rejected_for_flat_index() -> None:
     value["index"]["graph"] = {"algorithm": "hnsw", "parameters": {}}
     with pytest.raises(ValueError, match="non-graph indexes"):
         validate_value("document-embedding-profile.yaml", value)
+
+
+@pytest.mark.parametrize("name", ["agent-run.yaml", "tool-definition.yaml", "subagent-task.yaml"])
+def test_core_execution_contract_identity(name):
+    record = load_yaml(TEMPLATE_DIR / name)
+    assert record["framework_id"] == "TRACE-GATE"
+    assert record["schema_version"] == "0.2.0"
+    for changes in ({"framework_id": "fixture"}, {"subframework_id": "fixture"},
+                    {"schema_version": "0.1.0"}):
+        with pytest.raises(ValueError):
+            validate_value(name, dict(record, **changes))

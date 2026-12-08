@@ -1,4 +1,4 @@
-"""Optional TRACE-AH multi-agent coordination contracts."""
+"""Optional TRACE Gate multi-agent coordination contracts."""
 
 from __future__ import annotations
 

@@ -393,11 +393,12 @@
       "additionalProperties": false
     },
     "agentRun": {
+      "not": {"required": ["subframework_id"]},
       "type": "object",
-      "required": ["schema_version", "subframework_id", "run_id", "trace_id", "request_id", "limits", "tool_policy", "verification"],
+      "required": ["schema_version", "framework_id", "run_id", "trace_id", "request_id", "limits", "tool_policy", "verification"],
       "properties": {
-        "schema_version": {"const": "0.1.0"},
-        "subframework_id": {"const": "TRACE-AH"},
+        "schema_version": {"const": "0.2.0"},
+        "framework_id": {"const": "TRACE-GATE"},
         "run_id": {"$ref": "#/$defs/identifier"},
         "trace_id": {"$ref": "#/$defs/identifier"},
         "request_id": {"$ref": "#/$defs/identifier"},
@@ -408,11 +409,12 @@
       "additionalProperties": true
     },
     "toolDefinition": {
+      "not": {"required": ["subframework_id"]},
       "type": "object",
-      "required": ["schema_version", "subframework_id", "tool_id", "description", "effect", "risk", "input_schema", "timeout_seconds", "evidence"],
+      "required": ["schema_version", "framework_id", "tool_id", "description", "effect", "risk", "input_schema", "timeout_seconds", "evidence"],
       "properties": {
-        "schema_version": {"const": "0.1.0"},
-        "subframework_id": {"const": "TRACE-AH"},
+        "schema_version": {"const": "0.2.0"},
+        "framework_id": {"const": "TRACE-GATE"},
         "tool_id": {"$ref": "#/$defs/identifier"},
         "effect": {"enum": ["read", "write", "destructive"]},
         "risk": {"enum": ["green", "amber", "red"]},
@@ -423,11 +425,12 @@
       "additionalProperties": true
     },
     "subagentTask": {
+      "not": {"required": ["subframework_id"]},
       "type": "object",
-      "required": ["schema_version", "subframework_id", "task_id", "parent_run_id", "child_trace_id", "objective", "scope", "lease", "termination", "merge_policy"],
+      "required": ["schema_version", "framework_id", "task_id", "parent_run_id", "child_trace_id", "objective", "scope", "lease", "termination", "merge_policy"],
       "properties": {
-        "schema_version": {"const": "0.1.0"},
-        "subframework_id": {"const": "TRACE-AH"},
+        "schema_version": {"const": "0.2.0"},
+        "framework_id": {"const": "TRACE-GATE"},
         "task_id": {"$ref": "#/$defs/identifier"},
         "parent_run_id": {"$ref": "#/$defs/identifier"},
         "child_trace_id": {"$ref": "#/$defs/identifier"},

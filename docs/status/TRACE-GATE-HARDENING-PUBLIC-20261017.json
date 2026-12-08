@@ -30,7 +30,6 @@
     ".venv/bin/python scripts/evaluate_gate.py templates/gate-decision.yaml examples/gate-facts.yaml"
   ],
   "input_class": "synthetic fixtures only",
-  "private_consumer_evidence": "retained outside public repository; not an operational gate input",
   "remaining_production_requirements": [
     "Authenticated approval and evidence resolvers",
     "Independent checkpoint head and durable single-writer storage",

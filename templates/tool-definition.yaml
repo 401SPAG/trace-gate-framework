@@ -1,5 +1,5 @@
-schema_version: "0.1.0"
-subframework_id: TRACE-AH
+schema_version: "0.2.0"
+framework_id: TRACE-GATE
 tool_id: repository.read
 description: "승인된 저장소 경로에서 텍스트를 읽는다."
 effect: read  # read | write | destructive

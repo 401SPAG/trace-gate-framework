@@ -18,27 +18,24 @@ TRACE-GATE는 에이전트가 받은 변경 요청, 승인 주체와 범위, 참
 | **C — Confirm** | 증거에 근거한 사실 확인 | 무엇을 관측했고 무엇이 아직 미확정인가? |
 | **E — Elevate** | Gate를 통한 추가 운영 권한 부여 | 언제 다음 단계를 승인할 수 있는가? |
 
-**Gate**는 증거에 근거한 의사결정 지점이며 별도 약어가 아닙니다. 평가 통과 자체가 실행·승격 권한을 부여하지는 않습니다. 여기서 TRACE의 다섯 원칙은 같은 이름을 사용하는 다른 프로젝트와 별개입니다.
+**Gate**는 증거에 근거한 의사결정 지점이며 별도 약어가 아닙니다. 평가 통과 자체가 실행·승격 권한을 부여하지는 않습니다.
 
-선택적 [DM/AH 근거 위치·실행 계보 프로필](docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md#23-선택적-근거-위치실행-계보-프로필-010)은 원문 위치와 실제 입력 문맥, 인용, 실행 기록을 연결합니다. 체크아웃에서 `python scripts/validate_provenance.py examples/provenance-bundle.json`으로 예제를 검증할 수 있습니다.
+선택적 [TRACE-DM 근거 위치·실행 계보 프로필](docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md#23-선택적-근거-위치실행-계보-프로필-010)은 원문 위치와 실제 입력 문맥, 인용, 실행 기록을 연결합니다. 체크아웃에서 `python scripts/validate_provenance.py examples/provenance-bundle.json`으로 예제를 검증할 수 있습니다.
 
-## 세 가지 책임
+## 프레임워크와 하위 프레임워크
 
 | 영역 | 책임 |
 |---|---|
 | **TRACE Core** | 요청·경계·승인·증거와 추가 권한에 관한 결정 |
 | **TRACE-DM — Document Management(문서 관리)** | 정본 문서, 개정본, 계보, 무결성, 최신성과 목적에 한정된 컨텍스트 |
-| **TRACE-AH — Agent Harness(에이전트 하네스)** | 중재된 모델·도구 실행, 관측, 검증, 체크포인트와 검증된 재개 |
 
 ```mermaid
 flowchart LR
-    CORE["TRACE Core<br/>권한과 증거"] -->|승인 범위| AH["TRACE-AH<br/>에이전트 하네스"]
-    CORE -->|문서 거버넌스| DM["TRACE-DM<br/>문서 관리"]
-    DM -->|검증된 컨텍스트| AH
-    AH -->|실행 증거| CORE
+    CORE["TRACE Gate"] -->|문서 관리 범위| DM["TRACE-DM"]
+    DM -->|검증된 증거| CORE
 ```
 
-Core, DM, AH는 한 환경에 함께 배포할 수 있습니다. 검색 결과나 요약을 결정에 사용할 때는 그 내용의 근거가 되는 정본 개정본을 확인합니다. 의미 기반 검색, 다중 에이전트 조율, TRACE-DM-MIGRATION은 선택 기능입니다.
+검색 결과나 요약을 결정에 사용할 때는 그 내용의 근거가 되는 정본 개정본을 확인합니다. 의미 기반 검색, 다중 에이전트 조율, TRACE-DM-MIGRATION은 선택 기능입니다.
 
 ## 유지해야 할 조건
 
@@ -66,7 +63,7 @@ python3.12 -m venv .venv
 
 예제는 합성 입력으로 로컬에서 실행합니다. 운영 모델, 클라우드 자격 증명, 원격 쓰기, 승인 서비스 없이 Gate 판정과 에이전트 실행 과정을 확인할 수 있습니다. [예제 안내](examples/README.ko.md)
 
-[`templates/`](templates/)의 `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, `gate-decision.yaml`에서 시작할 수 있습니다. TRACE-DM에는 문서 접근·읽기·manifest 계약을, TRACE-AH에는 `agent-run.yaml`과 `tool-definition.yaml`을 추가합니다. 세션 인계에는 `templates/HANDOFF.md`를 사용합니다. 선택적 계약과 상세 규격은 [문서 안내](docs/README.ko.md)에서 찾을 수 있습니다.
+[`templates/`](templates/)의 `request-receipt.yaml`, `ticket.yaml`, `evidence-manifest.yaml`, `gate-decision.yaml`에서 시작할 수 있습니다. TRACE-DM에는 문서 접근·읽기·manifest 계약을 추가합니다. 세션 인계에는 `templates/HANDOFF.md`를 사용합니다. 선택적 계약과 상세 규격은 [문서 안내](docs/README.ko.md)에서 찾을 수 있습니다.
 
 ## 문서와 버전
 
@@ -78,9 +75,9 @@ python3.12 -m venv .venv
 | 기여 | [기여 절차·합의 원문](CONTRIBUTING.md) | [Guide and terms translation](CONTRIBUTING.en.md) |
 | 라이선스 | [적용 범위](LICENSING.md) | [Scope guide](LICENSING.en.md) |
 
-국문과 영문 문서 안내 모두 Core, DM, AH, 문서 이전의 국문 상세 규격으로 연결됩니다. 과거 변경 사항은 [변경 이력](CHANGELOG.md)에서, 특정 문서의 개정 식별자와 해시는 [TRACE-DM 문서 manifest](docs/managed-document-manifest.yaml)에서 확인할 수 있습니다.
+국문과 영문 문서 안내 모두 Core, DM, 문서 이전의 국문 상세 규격으로 연결됩니다. 과거 변경 사항은 [변경 이력](CHANGELOG.md)에서, 특정 문서의 개정 식별자와 해시는 [TRACE-DM 문서 manifest](docs/managed-document-manifest.yaml)에서 확인할 수 있습니다.
 
-저장소의 버전 표기는 서로 독립적입니다. Python 패키지 **2.1.0**, Core **1.1.0**, DM **0.2.0**, AH **0.1.0**, 선택적 DM-MIGRATION **0.1.0**입니다. 패키지 레지스트리 출시를 알리는 표기는 아닙니다. 패키지 2.0.x는 1.2.0의 실행 로직을 유지하며 라이선스 변경을 구별합니다. 앞선 1.2.0 계약 강화에는 adapter 호환성을 깨는 변경이 있으므로 과거 receipt·checkpoint를 보존하고 구현 가이드를 확인해야 합니다.
+저장소의 버전 표기는 서로 독립적입니다. Python 패키지 **3.0.0.dev0**, Core **1.1.0**, DM **0.2.0**, 선택적 DM-MIGRATION **0.1.0**입니다. 패키지 레지스트리 출시를 알리는 표기는 아닙니다. 패키지 2.0.x는 1.2.0의 실행 로직을 유지하며 라이선스 변경을 구별합니다. 앞선 1.2.0 계약 강화에는 adapter 호환성을 깨는 변경이 있으므로 과거 receipt·checkpoint를 보존하고 구현 가이드를 확인해야 합니다.
 
 ## 라이선스와 기여
 

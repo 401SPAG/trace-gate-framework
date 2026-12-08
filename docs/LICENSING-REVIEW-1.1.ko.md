@@ -38,9 +38,9 @@
 
 ## 보존과 검증
 
-변경 전 [코드 1.0](../licenses/401SPAG-NC-ND-1.0.txt)과 [CONTRIBUTING 원문](../licenses/CONTRIBUTING-1.0.txt)을 기준 커밋과 동일한 바이트로 보존한다. 기존 [CC BY 원문](../licenses/CC-BY-4.0.txt), 최초 [기준 파일 목록](licensing/transition-2026-11-14.json), CC BY-NC-ND 공식 법률문은 수정하지 않는다. 새 버전 표시가 과거 조건을 강제로 대체하는 것은 아니다.
+변경 전 [코드 1.0](../licenses/401SPAG-NC-ND-1.0.txt)과 [CONTRIBUTING 원문](../licenses/CONTRIBUTING-1.0.txt)을 기준 커밋과 동일한 바이트로 보존한다. 기존 [CC BY 원문](../licenses/CC-BY-4.0.txt), [기준 파일 목록의 공개 발췌본](licensing/transition-2026-11-14-public.json), CC BY-NC-ND 공식 법률문은 수정하지 않는다. 새 버전 표시가 과거 조건을 강제로 대체하는 것은 아니다.
 
-TRACE-DM manifest의 문서 등록·해시·크기, 전체 회귀 테스트, wheel·sdist의 조건·역사 기록 동봉과 배포 메타데이터를 확인한다. 이 기계적 검증은 법률 해석을 자동 검증하지 않는다. 사용 사례 표는 조항 간 일관성에 대한 수동 검토이며, 실제 테스트·게시 증적은 연구 세션 TRACE-DM에 보존한다.
+TRACE-DM manifest의 문서 등록·해시·크기, 전체 회귀 테스트, wheel·sdist의 조건·역사 기록 동봉과 배포 메타데이터를 확인한다. 이 기계적 검증은 법률 해석을 자동 검증하지 않는다. 사용 사례 표는 조항 간 일관성에 대한 수동 검토다.
 
 ## 남는 법적·운영적 한계
 
