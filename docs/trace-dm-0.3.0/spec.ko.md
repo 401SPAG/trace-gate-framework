@@ -240,6 +240,8 @@ JNB 9~18차의 판정 기록 열 개가 모두 보존 원본과 바이트 단위
 
 117번은 당시 세 번의 기록 편집을 재실행해 같은 판정 기록을 얻었다. 확보한 흑백 편집본까지 입력 3개의 해시가 모두 일치했다. 제출 PDF 30쪽의 텍스트와 144 dpi 렌더링 결과는 원본 PDF와 일치했다. 당시 문서관리번호와 발신 승인은 보류 상태였다. 기존 164건에 이미 포함된 기록이며, 이번 검증으로 참조 입력을 모두 확인한 기록은 130건이 되었다. 나머지 입력 12개의 Dropbox 조회에서 새 해시 일치는 없었다. KPI 이전 버전은 크기가 같고 해시는 달랐다.
 
+보존된 편집 명령 8개로 남은 판정 기록 6건을 재현했다. 이로써 170건 모두 원본과 바이트 단위로 일치했다. 관련 입력 패킷 4개와 복원한 35번 요청 파일은 당시 해시와 일치했다. 35번 입력 패킷은 아직 확보하지 못했다. 참조 해시가 전부 확인된 판정 기록은 134건이다. 재현 결과에는 당시 실패 4건, 35번의 법률 검토 조건, 40번의 사용자 확인 범위가 그대로 남아 있다. 클라우드 모델은 다시 호출하지 않았다.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md

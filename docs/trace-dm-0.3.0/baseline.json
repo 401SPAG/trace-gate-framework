@@ -268,6 +268,45 @@
         "historical_pdf_reader_warnings_retained": true
       },
       "scope": "Receipt 117 already counted as an authoring match. The recovered editable file completes its input checks. The original visual sign-off and synchronization are historical evidence. The search covered the recorded paths, available versions and identifiers. An empty search result does not establish deletion."
+    },
+    {
+      "evidence_revision": "REV.20261208.10",
+      "records": 170,
+      "prior_authoring_matches": 164,
+      "additional_authoring_matches": 6,
+      "cumulative_authoring_matches": 170,
+      "git_commit_patch_only": 0,
+      "archive_comparison_only": 0,
+      "additional_verified_input_digests": 5,
+      "unavailable_distinct_reference_digests": 7,
+      "reference_checks": {
+        "complete": 134,
+        "partial": 7,
+        "no_digest": 29
+      },
+      "private_manifest_sha256": "046235e0712d8ade29f097063849331df2498af7b0cf29dc3f1233bab1951e95",
+      "parent_private_manifest_sha256": "8fe6bee23e3e1489e1ee7933849c1e8d0ff7ad735ac90a3a2b181dd3506103f9",
+      "historical_edits": {
+        "35": 1,
+        "36": 1,
+        "37": 2,
+        "39": 2,
+        "40": 1,
+        "41": 1
+      },
+      "worker_input_check": {
+        "matching_packets": [
+          36,
+          37,
+          39,
+          41
+        ],
+        "packet_without_matching_copy": [
+          35
+        ],
+        "request_35_reconstructed_sha256_match": true
+      },
+      "scope": "The six receipt files match the originals byte for byte after replay of their recorded edits. Independent Git patch replay also matched. Four historical failures, a legal review condition and a user assertion retain their original status. This verifies the receipt files. No cloud model was called."
     }
   ]
 }

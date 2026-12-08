@@ -240,6 +240,8 @@ A later trial reproduced two more receipts. Historical calendar responses and ch
 
 Three historical edits reproduced receipt 117. All three input hashes matched, including the recovered print document. Text and rendered pixels matched the source PDF on all 30 pages at 144 dpi. The document number and approval to send were pending. Receipt 117 was already one of the 164 authoring matches. The number of records with all referenced hashes verified increased to 130. The Dropbox search for the other 12 inputs yielded no further hash matches. One earlier KPI file matched the size but had a different hash.
 
+Eight archived edits reproduced the six remaining receipt files. All 170 receipt files now match their originals byte for byte. Four related input packets and the reconstructed request for receipt 35 matched their recorded hashes. The input packet for receipt 35 is still missing. All referenced hashes are now verified for 134 receipts. The replay preserved four failures, the legal review condition for receipt 35, and the user confirmation for receipt 40. The test did not call the cloud model.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md
