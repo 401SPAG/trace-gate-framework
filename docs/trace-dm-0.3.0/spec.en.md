@@ -242,6 +242,8 @@ Three historical edits reproduced receipt 117. All three input hashes matched, i
 
 Eight archived edits reproduced the six remaining receipt files. All 170 receipt files now match their originals byte for byte. Four related input packets and the reconstructed request for receipt 35 matched their recorded hashes. The input packet for receipt 35 is still missing. All referenced hashes are now verified for 134 receipts. The replay preserved four failures, the legal review condition for receipt 35, and the user confirmation for receipt 40. The test did not call the cloud model.
 
+At the user’s request, the JNB input review excludes the seven originals listed in revision 10. These inputs occur in receipts 35, 49, 55, 91, 92, 93 and 94. No original on this list requires collection. Their hashes remain unverified. The exclusion applies only to this input review. The 170 reproduced receipts retain their historical decisions.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md

@@ -242,6 +242,8 @@ JNB 9~18차의 판정 기록 열 개가 모두 보존 원본과 바이트 단위
 
 보존된 편집 명령 8개로 남은 판정 기록 6건을 재현했다. 이로써 170건 모두 원본과 바이트 단위로 일치했다. 관련 입력 패킷 4개와 복원한 35번 요청 파일은 당시 해시와 일치했다. 35번 입력 패킷은 아직 확보하지 못했다. 참조 해시가 전부 확인된 판정 기록은 134건이다. 재현 결과에는 당시 실패 4건, 35번의 법률 검토 조건, 40번의 사용자 확인 범위가 그대로 남아 있다. 클라우드 모델은 다시 호출하지 않았다.
 
+사용자 결정에 따라 JNB 입력 검증에서 10차 미확보 목록의 원본 7개를 제외한다. 해당 원본을 참조하는 판정은 35·49·55·91·92·93·94번이다. 이 목록에서 추가로 확보할 원본은 0개다. 제외된 원본의 해시는 미확인으로 기록한다. 이 결정은 이번 입력 검증에만 적용하며, 재현한 판정 기록 170건은 당시 판정값을 유지한다.
+
 [dm]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DOCUMENT-MANAGEMENT.ko.md
 [migration]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/docs/subframeworks/TRACE-DM-MIGRATION.ko.md
 [license]: https://github.com/401SPAG/trace-gate-framework/blob/eb25e7f7970191b71bf3e4c5e774e68f099c7f18/LICENSING.md

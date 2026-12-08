@@ -307,6 +307,40 @@
         "request_35_reconstructed_sha256_match": true
       },
       "scope": "The six receipt files match the originals byte for byte after replay of their recorded edits. Independent Git patch replay also matched. Four historical failures, a legal review condition and a user assertion retain their original status. This verifies the receipt files. No cloud model was called."
+    },
+    {
+      "records": 170,
+      "cumulative_authoring_matches": 170,
+      "git_commit_patch_only": 0,
+      "archive_comparison_only": 0,
+      "unavailable_distinct_reference_digests": 7,
+      "reference_checks": {
+        "complete": 134,
+        "partial": 7,
+        "no_digest": 29
+      },
+      "evidence_revision": "REV.20261208.11",
+      "prior_authoring_matches": 170,
+      "additional_authoring_matches": 0,
+      "additional_verified_input_digests": 0,
+      "private_manifest_sha256": "0dc461177ee0930c89e2a4dce66800099e9a8cc7da220f2cff49db53f0e71a07",
+      "parent_private_manifest_sha256": "046235e0712d8ade29f097063849331df2498af7b0cf29dc3f1233bab1951e95",
+      "input_verdict_scope": {
+        "applies_to": "JNB historical input verification",
+        "decision": "exclude_from_input_verdict",
+        "excluded_distinct_input_digests": 7,
+        "affected_receipts": [
+          35,
+          49,
+          55,
+          91,
+          92,
+          93,
+          94
+        ],
+        "outstanding_required_input_digests": 0,
+        "private_exclusion_list_sha256": "072a091e00486c1de59fd4d784199593e1ab5b245e7008eeba01678d05029386"
+      }
     }
   ]
 }
