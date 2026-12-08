@@ -163,3 +163,20 @@ def test_jnb_replay_followups_continue_the_preserved_baseline():
         missing -= update["additional_verified_input_digests"]
         assert missing == update["unavailable_distinct_reference_digests"]
         parent = update["private_manifest_sha256"]
+
+
+def test_jnb_scope_exclusion_does_not_count_as_input_verification():
+    revisions = {r["evidence_revision"]: r for r in load("baseline")["jnb_replay_followups"]}
+    before = revisions["REV.20261208.10"]
+    after = revisions["REV.20261208.11"]
+    scope = after["input_verdict_scope"]
+
+    assert scope["decision"] == "exclude_from_input_verdict"
+    assert scope["affected_receipts"] == [35, 49, 55, 91, 92, 93, 94]
+    excluded = scope["excluded_distinct_input_digests"]
+    assert excluded == after["unavailable_distinct_reference_digests"] == 7
+    assert scope["outstanding_required_input_digests"] == 0
+    assert after["additional_verified_input_digests"] == 0
+    assert after["reference_checks"] == before["reference_checks"] == {
+        "complete": 134, "partial": 7, "no_digest": 29,
+    }
